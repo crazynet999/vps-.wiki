@@ -7,7 +7,7 @@ apt-get update -y && apt-get install curl -y
 ```
 
 
-# 安装aria2，我这里选择一键安装，网址：https://www.xiaoz.me/archives/11250   项目地址：https://github.com/helloxz/ccaa
+### 安装aria2，我这里选择一键安装，网址：https://www.xiaoz.me/archives/11250   项目地址：https://github.com/helloxz/ccaa
 
 #如果是Debian or Ubuntu用户
 ```
