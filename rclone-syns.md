@@ -17,3 +17,8 @@ rclone sync --drive-chunk-size=64M --cache-chunk-total-size 2G --transfers=2 --s
 rclone sync --drive-chunk-size=64M --cache-chunk-total-size 2G --transfers=2 --stats=10s -v gducr: gdnmu: --bwlimit=8M & 
 rclone sync --drive-chunk-size=64M --cache-chunk-total-size 2G --transfers=2 --stats=10s -v gdnmu: gdtemple:/beifen --bwlimit=8M
 ````
+
+查看进程命令
+````
+ ps -ef
+````
