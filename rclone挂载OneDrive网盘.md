@@ -1,4 +1,4 @@
-#### 在本地Windows电脑上下载rclone，下载地址：https://rclone.org/downloads/ 。然后解压出来，进入cmd，输入以下命令：
+1. 在本地Windows电脑上下载rclone，下载地址：https://rclone.org/downloads/ 。然后解压出来，进入cmd，输入以下命令：
 ````
 rclone authorize "onedrive"
 ````
