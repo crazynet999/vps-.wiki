@@ -25,3 +25,4 @@ mkdir -p /data/GoogleDrive
 rclone mount onedrive:rcloneod /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
 ````
 
+### 原文网址[网址](https://www.centos.bz/2019/02/在centos-7上使用rclone挂载onedrive网盘/)
