@@ -62,3 +62,5 @@ nano config.json
 gunicorn app:app -b 127.0.0.1:8888 -D
 
 此时访问地址为127.0.0.1:8888，还需要使用域名反代才能访问，如果你要使用ip访问，将运行命令改成0.0.0.0:8888即可。
+
+详细地址：[https://www.moerats.com/archives/906/](https://www.moerats.com/archives/906/)https://www.moerats.com/archives/906/
