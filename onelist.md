@@ -1,7 +1,7 @@
 oneindex
 https://github.com/donwa/oneindex
 
-## 安装依赖
+### 安装依赖
 
 ### CenOS 7系统
 ````
@@ -39,3 +39,27 @@ pip3 install -r requirements.txt
 code="auth_token"
 wget --no-check-certificate --post-data="client_id=ea2b36f6-b8ad-40be-bc0f-e5e4a4a7d4fa&client_secret=h27zG8pr8BNsLU0JbBh5AOznNS5Of5Y540l/koc7048=&grant_type=authorization_code&resource=https://api.office.com/discovery/&redirect_uri=http://localhost/onedrive-login&code=$code" 'https://login.microsoftonline.com/common/oauth2/token' -qO-
 ````
+#### 复制refresh_token以上的字段
+
+
+### 接下来在OneList目录新建config.json配置文件
+nano config.json
+````
+{
+  "token": "<refresh_token>",
+  "location_path": "/",
+  "start_directory": "/",
+  "threads": 3,
+  "diff_seconds": 480,
+  "refresh_seconds": 720,
+  "metadata_cached_seconds": 768,
+  "structure_cached_seconds": 840
+}
+````
+# The <refresh_token> in config.json does not need "<" and ">".
+再使用ctrl+x、y保存退出。
+
+### 运行
+gunicorn app:app -b 127.0.0.1:8888 -D
+
+此时访问地址为127.0.0.1:8888，还需要使用域名反代才能访问，如果你要使用ip访问，将运行命令改成0.0.0.0:8888即可。
