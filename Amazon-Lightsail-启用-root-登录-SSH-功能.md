@@ -69,5 +69,4 @@ StrictModes yes
 
 1）连接
 ![图片](https://github.com/crazynet999/vps-/blob/master/dce18cc0-6729-11e9-bd34-c3c301cb572f.jpg)
-- [ ] ![图片](https://coding.net/api/project/2861045/files/5080175/imagePreview)
-![图片](https://coding.net/api/project/2861045/files/5080178/imagePreview)
+![图片2](https://github.com/crazynet999/vps-/blob/master/e264fce0-6729-11e9-bd34-c3c301cb572f.jpg)
