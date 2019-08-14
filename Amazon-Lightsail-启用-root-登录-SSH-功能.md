@@ -29,6 +29,7 @@ EC2实例下的 共有DNS IPV4 通常格式为： ec2-18-162-134-86.ap-east-1.co
 
 `二、设置直接密码登录：`
 1、
+````
 sudo apt-get update  
 sudo apt-get install wget  
 sudo apt-get install vim
@@ -36,7 +37,7 @@ sudo apt-get install vim
 sudo passwd root设置root的密码
 
 sudo -s 来测试是否可以进入root用户
-
+````
 2.切换到root用户
 
 su
@@ -45,13 +46,12 @@ su
 
 vi /etc/ssh/sshd_config
 
-```
+````
 # Authentication:
 LoginGraceTime 120
 PermitRootLogin without-password
 StrictModes yes
-
-```
+````
 
 将PermitRootLogin without–password
 
