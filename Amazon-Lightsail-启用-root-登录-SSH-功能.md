@@ -68,6 +68,6 @@ StrictModes yes
 **三、WinSCP SFTP登陆**https://blog.csdn.net/csf111/article/details/54172075
 
 1）连接
-
+![图片](https://github.com/crazynet999/vps-/blob/master/dce18cc0-6729-11e9-bd34-c3c301cb572f.jpg)
 - [ ] ![图片](https://coding.net/api/project/2861045/files/5080175/imagePreview)
 ![图片](https://coding.net/api/project/2861045/files/5080178/imagePreview)
