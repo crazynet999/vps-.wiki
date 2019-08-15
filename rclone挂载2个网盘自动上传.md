@@ -1,6 +1,14 @@
-这里挂载2个GD，一个是：gdalbany 上传目录是 rcleonegdrive 
+### 这里挂载2个GD
+一个是：gdalbany 上传目录是 rcleonegdrive 
 一个是：gdaaedu 上传目录是 rclonemovie
-
+### 基本工作：
+````
+sudo apt-get update  
+sudo apt-get install wget  
+sudo apt-get install vim
+apt-get update -y && apt-get install curl -y
+````
+### 步骤：
 * 第一步：安装aria2，配置aria2.conf文件
 * 第二步：安装rclone
 * 第三步：挂载网盘
