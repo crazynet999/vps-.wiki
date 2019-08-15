@@ -1,7 +1,12 @@
 这里挂载2个GD，一个是：gdalbany 上传目录是 rcleonegdrive 
 一个是：gdaaedu 上传目录是 rclonemovie
 
-* 第一步：安装aria2
+* 第一步：安装aria2，配置aria2.conf文件
+* 第二步：安装rclone
+* 第三步：挂载网盘
+* 第四步：设置挂载自动启动、添加开机启动
+* 第五步：建立自动上传文件
+
 1. 安装aria2，我这里选择一键安装，网址：https://www.xiaoz.me/archives/11250   项目地址：https://github.com/helloxz/ccaa
 
 #如果是Debian or Ubuntu用户
