@@ -16,7 +16,7 @@ apt-get update -y && apt-get install curl -y
 * 第五步：建立自动上传文件
 
 
-#### 第一步： 安装aria2，配置aria2.conf文件
+### 第一步： 安装aria2，配置aria2.conf文件
 安装aria2，我这里选择一键安装，网址：https://www.xiaoz.me/archives/11250   项目地址：https://github.com/helloxz/ccaa
 
 #如果是Debian or Ubuntu用户
