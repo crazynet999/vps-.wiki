@@ -1,0 +1,199 @@
+这里挂载2个GD，一个是：gdalbany 上传目录是 rcleonegdrive 
+一个是：gdaaedu 上传目录是 rclonemovie
+
+安装aria2和rclone
+
+配置rclone
+
+可以在~/.config/rclone/rclone.conf中直接添加配置
+
+挂载命令
+````
+rclone mount gdaaedu:rclonemovie /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
+rclone mount gdalbany:rclonegdrive /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
+````
+1. 设置开机自动挂载谷歌云
+````
+vim /etc/init.d/rcloned
+````
+````
+#!/bin/bash
+PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
+export PATH
+NAME_BIN="rclone"
+### BEGIN INIT INFO
+# Provides:          rclone
+# Required-Start:    $all
+# Required-Stop:     $all
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: Start rclone at boot time
+# Description:       Enable rclone by daemon.
+### END INIT INFO
+
+NAME="gdalbany" # rclone name 名，这里需与自己设置的 remote_name 相一致，本示例填写 gdrive
+REMOTE='rclonegdrive' #远程文件夹路径，本示例填写 test
+LOCAL='/data/GoogleDrive' #挂载地址，本示例填写 /data/GoogleDrive
+
+Green_font_prefix="\033[32m" && Red_font_prefix="\033[31m" && Green_background_prefix="\033[42;37m" && Red_background_prefix="\033[41;37m" && Font_color_suffix="\033[0m"
+Info="${Green_font_prefix}[信息]${Font_color_suffix}"
+Error="${Red_font_prefix}[错误]${Font_color_suffix}"
+RETVAL=0
+
+check_running(){
+    PID="$(ps -C $NAME_BIN -o pid= |head -n1 |grep -o '[0-9]\{1,\}')"
+    if [[ ! -z ${PID} ]]; then
+        return 0
+    else
+        return 1
+    fi
+}
+do_start(){
+    check_running
+    if [[ $? -eq 0 ]]; then
+        echo -e "${Info} $NAME_BIN (PID ${PID}) 正在运行..." && exit 0
+    else
+        fusermount -zuq $LOCAL >/dev/null 2>&1
+        mkdir -p $LOCAL
+        sudo /usr/bin/rclone mount $NAME:$REMOTE $LOCAL --copy-links --no-gzip-encoding --no-check-certificate --allow-other --allow-non-empty --umask 000 >/dev/null 2>&1 &
+        sleep 2s
+        check_running
+        if [[ $? -eq 0 ]]; then
+            echo -e "${Info} $NAME_BIN 启动成功 !"
+        else
+            echo -e "${Error} $NAME_BIN 启动失败 !"
+        fi
+    fi
+}
+do_stop(){
+    check_running
+    if [[ $? -eq 0 ]]; then
+        kill -9 ${PID}
+        RETVAL=$?
+        if [[ $RETVAL -eq 0 ]]; then
+            echo -e "${Info} $NAME_BIN 停止成功 !"
+        else
+            echo -e "${Error} $NAME_BIN 停止失败 !"
+        fi
+    else
+        echo -e "${Info} $NAME_BIN 未运行"
+        RETVAL=1
+    fi
+    fusermount -zuq $LOCAL >/dev/null 2>&1
+}
+do_status(){
+    check_running
+    if [[ $? -eq 0 ]]; then
+        echo -e "${Info} $NAME_BIN (PID $(echo ${PID})) 正在运行..."
+    else
+        echo -e "${Info} $NAME_BIN 未运行 !"
+        RETVAL=1
+    fi
+}
+do_restart(){
+    do_stop
+    do_start
+}
+case "$1" in
+    start|stop|restart|status)
+    do_$1
+    ;;
+    *)
+    echo "使用方法: $0 { start | stop | restart | status }"
+    RETVAL=1
+    ;;
+esac
+exit $RETVAL
+````
+授予执行权限：
+`````
+chmod +x /etc/init.d/rcloned
+`````
+初始化服务：
+`````
+update-rc.d -f rcloned defaults
+`````
+使用如下命令启动、停止、重启、查看挂载服务：
+`````
+/etc/init.d/rcloned start
+/etc/init.d/rcloned stop
+/etc/init.d/rcloned restart
+/etc/init.d/rcloned status
+
+`````
+[2 ] 在启动文件rc.local中添加第二个网盘挂载命令：rclone mount gdaaedu:rclonemovie /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
+
+```
+vi /etc/rc.local
+```
+```
+#!/bin/sh -e
+#
+# rc.local
+#
+# This script is executed at the end of each multiuser runlevel.
+# Make sure that the script will "exit 0" on success or any other
+# value on error.
+#
+# In order to enable or disable this script just change the execution
+# bits.
+#
+# By default this script does nothing.
+echo "看到这行字，说明添加自启动脚本成功。" > /usr/local/test.log
+/etc/init.d/rcloned start
+rclone mount gdaaedu:rclonemovie /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
+sleep 60s
+sudo ccaa start
+sleep 30s
+sudo ccaa stop
+sleep 5s
+sudo ccaa restart
+exit 0
+```
+- [ 3] 一个网盘COPY，一个网盘MOVE
+autoupload.sh自动上传文件
+/root/autoupload.sh
+
+```
+#!/bin/bash
+path=$3 #取原始路径，我的环境下如果是单文件则为/data/demo.png,如果是文件夹则该值为文件夹内某个文件比如/data/a/b/c/d.jpg
+downloadpath='/data/aria2/download'
+MinSize='10k'	 #限制最低上传大小，默认10k，BT下载时可防止上传其他无用文件。会删除文件，谨慎设置。
+MaxSize='750G'	 #限制最高文件大小，默认15G，OneDrive上传限制。
+if [ $2 -eq 0 ]
+        then
+                exit 0
+fi
+while true; do  #提取下载文件根路径，如把/data/a/b/c/d.jpg变成/data/a
+filepath=$path
+path=${path%/*}; 
+if [ "$path" = "$downloadpath" ] && [ $2 -eq 1 ]  #如果下载的是单个文件
+    then
+    rclone copy "$filepath" gdalbany:/rclonegdrive --min-size $MinSize --max-size $MaxSize 
+    rclone move "$filepath" gdaaedu:/rclonemovie --min-size $MinSize --max-size $MaxSize #好像单个文件这个文件大小的条件无效
+    rm -vf "$filepath".aria2	#删除残留的.aria.2文件
+    exit 0
+elif [ "$path" = "$downloadpath" ]   #文件夹
+    then
+    rclone copy "$filepath"/ gdalbany:/rclonegdrive/"${filepath##*/}"/ --min-size $MinSize --max-size $MaxSize
+    rclone move "$filepath"/ gdaaedu:/rclonemovie/"${filepath##*/}"/ --min-size $MinSize --max-size $MaxSize --delete-empty-src-dirs
+    rclone delete -v "$path" --max-size $MinSize	#删除多余的文件
+    rclone rmdirs -v "$downloadpath" --leave-root	#删除空目录，--delete-empty-src-dirs 参数已实现，加上无所谓。
+    rm -vf "$path".aria2	#删除残留的.aria2文件
+    exit 0
+fi
+done
+
+
+```
+
+&&
+执行顺序：只有第一条命令成功执行，才会执行第二条命令 
+作用：命令先后存在逻辑关系，必须有一定的执行顺序的情况
+
+
+```
+rclone copy "$filepath" gdalbany:/rclonegdrive --min-size $MinSize --max-size $MaxSize && rclone move "$filepath" gdaaedu:/rclonemovie --min-size $MinSize --max-size $MaxSize
+
+rclone copy "$filepath"/ gdalbany:/rclonegdrive/"${filepath##*/}"/ --min-size $MinSize --max-size $MaxSize &&  rclone move "$filepath"/ gdaaedu:/rclonemovie/"${filepath##*/}"/ --min-size $MinSize --max-size $MaxSize --delete-empty-src-dirs
+```
