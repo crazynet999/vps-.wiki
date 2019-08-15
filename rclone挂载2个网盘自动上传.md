@@ -1,7 +1,50 @@
 这里挂载2个GD，一个是：gdalbany 上传目录是 rcleonegdrive 
 一个是：gdaaedu 上传目录是 rclonemovie
 
-安装aria2和rclone
+* 第一步：安装aria2
+1. 安装aria2，我这里选择一键安装，网址：https://www.xiaoz.me/archives/11250   项目地址：https://github.com/helloxz/ccaa
+
+#如果是Debian or Ubuntu用户
+```
+apt-get install -y wget unzip curl
+```
+#下面的命令通用，直接复制
+```
+wget https://github.com/helloxz/ccaa/archive/master.zip && unzip master.zip
+cd ccaa-master && chmod +x *.sh && ./ccaa.sh
+```
+
+#启动
+```
+#查看ccaa状态
+ccaa status
+#启动ccaa
+ccaa start
+#停止ccaa
+ccaa stop
+#重启ccaa
+ccaa restart
+```
+
+CCAA所有配置文件位于/etc/ccaa/
+#Aria2配置文件
+```
+/etc/ccaa/aria2.conf
+```
+#离线下载目录
+```
+aria2.conf : Aria2配置文件
+aria2.log : Aria2日志文件（排查Aria2错误需要）
+aria2.session : Aria2 session文件
+AriaNg : AriaNg WEB目录
+caddy.conf : Caddy配置文件（记录了用户名、密码等信息）
+caddy.log : Caddy日志文件（排查Caddy错误需要）
+ccaa.db : Caddy数据库
+upbt.sh : BT Tracker更新脚本
+```
+CCAA帮助文档 https://www.xiaoz.me/doc/doc-ccaa
+
+和rclone
 
 配置rclone
 
