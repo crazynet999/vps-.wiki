@@ -55,18 +55,29 @@ upbt.sh : BT Tracker更新脚本
 ```
 CCAA帮助文档 https://www.xiaoz.me/doc/doc-ccaa
 
-和rclone
+### 第二步：安装rclone
 
-配置rclone
+* 官方安装：
+````
+curl https://rclone.org/install.sh | sudo bash
+````
+* 配置：
+````
+rclone config
+````
+````
+mkdir -p /data/GoogleDrive  #新建本地文件夹，路径自己定
+
+````
 
 可以在~/.config/rclone/rclone.conf中直接添加配置
 
-挂载命令
+* 挂载命令
 ````
 rclone mount gdaaedu:rclonemovie /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
 rclone mount gdalbany:rclonegdrive /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
 ````
-1. 设置开机自动挂载谷歌云
+* 设置开机自动挂载谷歌云
 ````
 vim /etc/init.d/rcloned
 ````
@@ -85,7 +96,7 @@ NAME_BIN="rclone"
 # Description:       Enable rclone by daemon.
 ### END INIT INFO
 
-NAME="gdalbany" # rclone name 名，这里需与自己设置的 remote_name 相一致，本示例填写 gdrive
+NAME="gdalbany" # ________rclone name 名，这里需与自己设置的 remote_name 相一致，本示例填写 gdrive________
 REMOTE='rclonegdrive' #远程文件夹路径，本示例填写 test
 LOCAL='/data/GoogleDrive' #挂载地址，本示例填写 /data/GoogleDrive
 
