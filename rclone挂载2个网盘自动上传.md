@@ -191,7 +191,8 @@ update-rc.d -f rcloned defaults
 /etc/init.d/rcloned restart
 /etc/init.d/rcloned status
 `````
-* * ubuntu-18.04 设置开机启动脚本（网址：https://www.cnblogs.com/it-tsz/p/9852301.html）
+### 第四步：设置挂载自动启动、添加开机启动
+* ubuntu-18.04 设置开机启动脚本（网址：https://www.cnblogs.com/it-tsz/p/9852301.html）
 建立rc-local.service文件
 ````
 sudo vi /etc/systemd/system/rc-local.service
@@ -262,6 +263,8 @@ cat /usr/local/test.log
 ```
 如果能看到内容，说明设置成功，你就可以通过编辑rc.local文件来设置启动脚本了
 
+
+### 第五步：建立自动上传文件
 一个网盘COPY，一个网盘MOVE
 autoupload.sh自动上传文件
 /root/autoupload.sh
