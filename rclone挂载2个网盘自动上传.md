@@ -31,14 +31,10 @@ cd ccaa-master && chmod +x *.sh && ./ccaa.sh
 
 #启动
 ```
-#查看ccaa状态
-ccaa status
-#启动ccaa
-ccaa start
-#停止ccaa
-ccaa stop
-#重启ccaa
-ccaa restart
+ccaa status #查看ccaa状态
+ccaa start #启动ccaa
+ccaa stop #停止ccaa
+ccaa restart #重启ccaa
 ```
 
 CCAA所有配置文件位于/etc/ccaa/
