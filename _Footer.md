@@ -1,6 +1,8 @@
+另一方案，一直在更新
 https://github.com/P3TERX/aria2_perfect_config/blob/master/aria2.conf
 https://github.com/P3TERX/aria2_perfect_config
 
+aria2执行delete.sh和autoupload.sh命令
 ```
 ## 执行额外命令 ##
 
