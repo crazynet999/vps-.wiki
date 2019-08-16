@@ -301,6 +301,7 @@ done
 
 
 ```
+* chmod +x autoupload.sh 记得赋予autoupload.sh权限
 
 &&
 执行顺序：只有第一条命令成功执行，才会执行第二条命令 
