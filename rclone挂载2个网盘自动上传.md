@@ -77,6 +77,12 @@ mkdir -p /data/GoogleDrive  #新建本地文件夹，路径自己定
 rclone mount gdaaedu:rclonemovie /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
 rclone mount gdalbany:rclonegdrive /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
 ````
+````
+df -h #挂载完成后看看效果，如果错误提示：Fatal error: failed to mount FUSE fs: fusermount: exec: "fusermount": executable file not found in $PATH，则需要安装：fuse：apt-get install fuse
+````
+
+### 第三步：挂载网盘
+
 * 设置开机自动挂载谷歌云
 ````
 vim /etc/init.d/rcloned
@@ -96,7 +102,7 @@ NAME_BIN="rclone"
 # Description:       Enable rclone by daemon.
 ### END INIT INFO
 
-NAME="gdalbany" # ________rclone name 名，这里需与自己设置的 remote_name 相一致，本示例填写 gdrive________
+NAME="gdalbany" # rclone name 名，这里需与自己设置的 remote_name 相一致，本示例填写 gdrive________
 REMOTE='rclonegdrive' #远程文件夹路径，本示例填写 test
 LOCAL='/data/GoogleDrive' #挂载地址，本示例填写 /data/GoogleDrive
 
@@ -184,9 +190,8 @@ update-rc.d -f rcloned defaults
 /etc/init.d/rcloned stop
 /etc/init.d/rcloned restart
 /etc/init.d/rcloned status
-
 `````
-[2 ] 在启动文件rc.local中添加第二个网盘挂载命令：rclone mount gdaaedu:rclonemovie /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
+* 在启动文件rc.local中添加第二个网盘挂载命令：rclone mount gdaaedu:rclonemovie /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
 
 ```
 vi /etc/rc.local
