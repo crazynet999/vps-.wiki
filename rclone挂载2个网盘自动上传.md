@@ -102,7 +102,7 @@ NAME_BIN="rclone"
 # Description:       Enable rclone by daemon.
 ### END INIT INFO
 
-NAME="gdalbany" # rclone name 名，这里需与自己设置的 remote_name 相一致，本示例填写 gdrive________
+NAME="gdalbany" # rclone name 名，这里需与自己设置的 remote_name 相一致，本示例填写 gdrive
 REMOTE='rclonegdrive' #远程文件夹路径，本示例填写 test
 LOCAL='/data/GoogleDrive' #挂载地址，本示例填写 /data/GoogleDrive
 
@@ -191,11 +191,34 @@ update-rc.d -f rcloned defaults
 /etc/init.d/rcloned restart
 /etc/init.d/rcloned status
 `````
-* 在启动文件rc.local中添加第二个网盘挂载命令：rclone mount gdaaedu:rclonemovie /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
+* * ubuntu-18.04 设置开机启动脚本（网址：https://www.cnblogs.com/it-tsz/p/9852301.html）
+建立rc-local.service文件
+````
+sudo vi /etc/systemd/system/rc-local.service
+````
+将下列内容复制进rc-local.service文件
+````
+[Unit]
+Description=/etc/rc.local Compatibility
+ConditionPathExists=/etc/rc.local
+ 
+[Service]
+Type=forking
+ExecStart=/etc/rc.local start
+TimeoutSec=0
+StandardOutput=tty
+RemainAfterExit=yes
+SysVStartPriority=99
+ 
+[Install]
+WantedBy=multi-user.target
+````
+创建文件rc.local　
+````
+sudo vi /etc/rc.local
+````
 
-```
-vi /etc/rc.local
-```
+* 在启动文件rc.local中添加第二个网盘挂载命令：rclone mount gdaaedu:rclonemovie /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
 ```
 #!/bin/sh -e
 #
@@ -220,7 +243,26 @@ sleep 5s
 sudo ccaa restart
 exit 0
 ```
-- [ 3] 一个网盘COPY，一个网盘MOVE
+给rc.local加上权限
+```
+sudo chmod +x /etc/rc.local
+```
+启用服务
+```
+sudo systemctl enable rc-local
+```
+启动服务并检查状态
+```
+sudo systemctl start rc-local.service
+sudo systemctl status rc-local.service
+```
+重启并检查test.log文件
+```
+cat /usr/local/test.log
+```
+如果能看到内容，说明设置成功，你就可以通过编辑rc.local文件来设置启动脚本了
+
+一个网盘COPY，一个网盘MOVE
 autoupload.sh自动上传文件
 /root/autoupload.sh
 
