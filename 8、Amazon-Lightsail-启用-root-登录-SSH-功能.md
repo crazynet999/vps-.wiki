@@ -1,7 +1,7 @@
 在创建实例的“启动脚本”中输入以下指令
 
 ````
-echo root:password |sudo chpasswd root
+echo root:iZt4n6j9cwd5tkdjxnrhk7Z |sudo chpasswd root
 sudo sed -i 's/^.*PermitRootLogin.*/PermitRootLogin yes/g' /etc/ssh/sshd_config;
 sudo sed -i 's/^.*PasswordAuthentication.*/PasswordAuthentication yes/g' /etc/ssh/sshd_config;
 sudo reboot
