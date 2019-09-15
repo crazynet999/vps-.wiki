@@ -71,7 +71,7 @@ pip3 install -r /root/OneList/requirements.txt
 gunicorn app:app -b 0.0.0.0:80 -D 这里要添加到开机启动
 
 ````
-cd OneList && pip3 install -r requirements.txt && gunicorn app:app -b 0.0.0.0:80 -D 
+cd OneList && pip3 install -r requirements.txt & gunicorn app:app -b 0.0.0.0:80 -D 
 ````
 
 如有没有启动，则gunicorn app:app -b 0.0.0.0:80运行看看情况
