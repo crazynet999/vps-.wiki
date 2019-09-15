@@ -65,7 +65,14 @@ nano config.json
 ### 4、运行
 gunicorn app:app -b 0.0.0.0:80 -D
 
-gunicorn app:app -b 0.0.0.0:80 -D 这里要添加到开机启动，如有没有启动，则gunicorn app:app -b 0.0.0.0:80运行看看情况
+依赖包
+pip3 install -r /root/OneList/requirements.txt
+和
+gunicorn app:app -b 0.0.0.0:80 -D 这里要添加到开机启动
+
+
+如有没有启动，则gunicorn app:app -b 0.0.0.0:80运行看看情况
+
 此时访问地址为127.0.0.1:8888，还需要使用域名反代才能访问，如果你要使用ip访问，将运行命令改成0.0.0.0:8888即可。
 
 详细地址：[https://www.moerats.com/archives/906/](https://www.moerats.com/archives/906/)https://www.moerats.com/archives/906/
