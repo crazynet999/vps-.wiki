@@ -1,7 +1,7 @@
 oneindex
 https://github.com/donwa/oneindex
 
-### 1、安装
+### 1、安装 官方链接：https://github.com/0oVicero0/OneList/
 
 ### CenOS 7系统
 ````
@@ -50,7 +50,7 @@ wget --no-check-certificate --post-data="client_id=ea2b36f6-b8ad-40be-bc0f-e5e4a
 nano config.json
 ````
 {
-  "token": "<refresh_token>", # The <refresh_token> in config.json does not need "<" and ">".
+  "token": "refresh_token",
   "location_path": "/",
   "start_directory": "/",
   "threads": 3,
