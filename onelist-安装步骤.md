@@ -65,6 +65,9 @@ nano config.json
 ### 4、运行
 gunicorn app:app -b 0.0.0.0:80 -D
 
+
+以下未试验成功
+
 依赖包
 pip3 install -r /root/OneList/requirements.txt
 和
