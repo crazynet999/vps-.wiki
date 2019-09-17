@@ -66,15 +66,11 @@ nano config.json
 gunicorn app:app -b 0.0.0.0:80 -D
 
 
-以下未试验成功
 
-依赖包
-pip3 install -r /root/OneList/requirements.txt
-和
-gunicorn app:app -b 0.0.0.0:80 -D 这里要添加到开机启动
+这里要添加到开机启动
 
 ````
-cd OneList && pip3 install -r requirements.txt & gunicorn app:app -b 0.0.0.0:80 -D 
+cd /root/OneList && gunicorn app:app -b 0.0.0.0:80 -D 
 ````
 
 如有没有启动，则gunicorn app:app -b 0.0.0.0:80运行看看情况
