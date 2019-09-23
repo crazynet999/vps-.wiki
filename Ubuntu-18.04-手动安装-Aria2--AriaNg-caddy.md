@@ -39,6 +39,7 @@ mkdir /home/download  #下载文件存储目录
 mkdir "/root/.aria2"  #配置文件存放目录
 vim /root/.aria2/aria2.conf
 ````
+配置文件要更改相应参数，下载目录、参数
 ````
 ## '#'开头为注释内容, 选项都有相应的注释说明, 根据需要修改 ##
 ## 被注释的选项填写的是默认值, 建议在需要修改时再取消注释  ##
@@ -185,15 +186,8 @@ Aria2 简单配置信息：
 ````
 mkdir /var/www/AriaNg && cd /var/www/AriaNg
 ````
-获取版本号
-````
-Ver=$(wget --no-check-certificate -qO- https://api.github.com/repos/mayswind/AriaNg/releases/latest | grep -o '"tag_name": ".*"' | sed 's/"//g;s/tag_name: //g') && echo ${Ver}
-Ver="1.0.0"   #按实际填写
-````
-下载源码
-````
-wget -N --no-check-certificate "https://github.com/mayswind/AriaNg/releases/download/${Ver}/AriaNg-${Ver}-AllInOne.zip" && unzip AriaNg-${Ver}-AllInOne.zip && rm -rf AriaNg-${Ver}-AllInOne.zip
-````
+直接在https://ariang.mayswind.net/下载 daily build，
+然后解压缩拷贝到目录下，更改文件名为：AriaNg
 
 
 
