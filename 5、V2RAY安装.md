@@ -8,7 +8,10 @@ apt-get update -y && apt-get install curl -y
 bash <(curl -L -s https://install.direct/go.sh)  
 ```
 说明：官方安装包V2Ray 提供了一个在 Linux 中的自动化安装脚本。这个脚本会自动检测有没有安装过 V2Ray，如果没有，则进行完整的安装和配置；如果之前安装过 V2Ray，则只更新 V2Ray 二进制程序而不更新配置
-
+````
+# systemctl start caddy
+# systemctl status caddy
+````
 
 编辑 /etc/v2ray/config.json 文件来配置你需要的代理方式；
 运行 service v2ray start 来启动 V2Ray 进程；
