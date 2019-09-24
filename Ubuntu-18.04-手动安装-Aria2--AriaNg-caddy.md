@@ -241,6 +241,11 @@ sudo systemctl start caddy
 sudo systemctl restart caddy
 sudo systemctl status caddy
 ````
+启动前可能还需要运行
+````
+ulimit -n 8192
+````
+
 一个简单的websocket加静态网站配置
 ````
 www.google.com
