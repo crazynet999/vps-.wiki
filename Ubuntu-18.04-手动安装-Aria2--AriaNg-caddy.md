@@ -237,6 +237,9 @@ NoNewPrivileges=true
 sudo systemctl daemon-reload
 sudo systemctl enable caddy.service # 设置 caddy 服务自启动
 sudo systemctl status caddy.service # 查看 caddy 状态
+sudo systemctl start caddy
+sudo systemctl restart caddy
+sudo systemctl status caddy
 ````
 一个简单的websocket加静态网站配置
 ````
