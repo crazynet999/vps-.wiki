@@ -190,4 +190,63 @@ mkdir /var/www/AriaNg && cd /var/www/AriaNg
 然后解压缩拷贝到目录下，更改文件名为：AriaNg
 
 
+安装Caddy
+
+官方脚本安装
+````
+curl https://getcaddy.com | bash -s personal
+````
+若需安装插件
+````
+curl https://getcaddy.com | bash -s personal http.git,dns
+````
+创建配置文件放到 /etc/caddy 目录
+````
+sudo mkdir /etc/caddy
+sudo touch /etc/caddy/Caddyfile
+sudo chown -R root:www-data /etc/caddy
+#配置ssl证书目录
+sudo mkdir /etc/ssl/caddy
+sudo chown -R www-data:root /etc/ssl/caddy
+sudo chmod 0770 /etc/ssl/caddy
+````
+配置网站目录
+````
+sudo mkdir /var/www
+sudo chown www-data:www-data /var/www
+````
+下载服务配置文件
+````
+sudo curl -s  https://raw.githubusercontent.com/mholt/caddy/master/dist/init/linux-systemd/caddy.service  -o /etc/systemd/system/caddy.service
+````
+将caddy.service文件中以下三项配置选项的注释符删除
+````
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+````
+````
+sudo systemctl daemon-reload
+sudo systemctl enable caddy.service # 设置 caddy 服务自启动
+sudo systemctl status caddy.service # 查看 caddy 状态
+````
+一个简单的websocket加静态网站配置
+````
+www.google.com
+{
+  log /var/log/caddy/access.log
+  tls google@gmail.com
+  proxy /caressr 127.0.0.1:10000 {
+    websocket
+    header_upstream -Origin
+  }
+  root /var/www/
+}
+````
+
+
+
+
+
+
 
