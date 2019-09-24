@@ -3,6 +3,12 @@
 * [Ubuntu 18.04 手动安装 Aria2 并使用 AriaNg 进行下载管理](https://timelate.com/archives/install-aria2-and-ariang-on-ubuntu.html)
 * [基于v2ray的websocket+tls+web实现安全网络代理](https://www.conum.cn/share/191.html)
 
+第一步：安装Aria2
+第二步：安装ariaNG
+第三步：安装caddy
+第四步：安装V2ray
+
+
 安装Aria2
 
 安装依赖：
