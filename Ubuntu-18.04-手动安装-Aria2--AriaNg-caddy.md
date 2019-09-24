@@ -243,10 +243,10 @@ www.google.com
   root /var/www/
 }
 ````
-
-
-
-
+给log路径赋权
+````
+sudo chown www-data:www-data /var/log/caddy
+````
 
 
 
