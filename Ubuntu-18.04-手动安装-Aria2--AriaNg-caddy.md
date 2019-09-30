@@ -9,7 +9,7 @@
 第四步：安装V2ray
 
 
-安装Aria2
+* 安装Aria2
 
 安装依赖：
 ````
@@ -189,7 +189,7 @@ Aria2 简单配置信息：
 /etc/init.d/aria2 restart  #重启 Aria2
 /etc/init.d/aria2 status   #查询 Aria2 状态
 ````
-安装前端 AriaNg
+* 安装前端 AriaNg
 创建网站目录
 ````
 mkdir /var/www/AriaNg && cd /var/www/AriaNg
