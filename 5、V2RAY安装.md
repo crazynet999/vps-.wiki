@@ -133,20 +133,23 @@ service v2ray start
 
 卸载
 停用并卸载服务（systemd）：
+````
 systemctl stop v2ray
 systemctl disable v2ray
-
+````
 停用并卸载服务（sysv）：
+````
 service v2ray stop
 update-rc.d -f v2ray remove
-
+````
 然后删除以下文件：
+````
 rm -rf /etc/v2ray/*
 rm -rf /usr/bin/v2ray/* 
 rm -rf /var/log/v2ray/* 
 rm -rf /lib/systemd/system/v2ray.service 
 rm -rf /etc/init.d/v2ray
-
+````
 
 ## config.json配置文件（增加：tcpFastOpen，"policy"， "alterId": 64）
 
