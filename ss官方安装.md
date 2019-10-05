@@ -30,6 +30,9 @@ sudo systemctl start shadowsocks-libev      # for systemd
 ````
 
 
+如有必要则添加到开机启动项中
 
-systemctl enable shadowsocks-libev #开机启动
+
+
+sudo systemctl enable shadowsocks-libev #开机启动
 
