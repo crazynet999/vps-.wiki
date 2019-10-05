@@ -9,6 +9,7 @@ sudo apt install shadowsocks-libev
 # Edit the configuration file
 sudo vim /etc/shadowsocks-libev/config.json
 ````
+````
 {
 "server":"0.0.0.0",
     "server_port":10086,
@@ -21,7 +22,7 @@ sudo vim /etc/shadowsocks-libev/config.json
     "plugin_opts":"obfs=http;fast-open",
     "fast_open":true
 }
-
+````
 ````
 # Start the service
 sudo /etc/init.d/shadowsocks-libev start    # for sysvinit, or
