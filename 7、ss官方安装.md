@@ -35,4 +35,4 @@ sudo systemctl start shadowsocks-libev      # for systemd
 
 
 sudo systemctl enable shadowsocks-libev #开机启动
-
+sudo systemctl disable
