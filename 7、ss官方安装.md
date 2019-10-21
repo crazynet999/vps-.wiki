@@ -4,6 +4,7 @@ Ubuntu 16.10 or higher
 ````
 sudo apt update
 sudo apt install shadowsocks-libev
+sudo apt autoremove shadowsocks-libev
 ````
 ````
 # Edit the configuration file
