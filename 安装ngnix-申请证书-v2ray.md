@@ -53,10 +53,10 @@ vi /etc/nginx/conf.d/v2ray.conf
 ````
 server {
     listen       443 ssl;
-    server_name  example.com;
+    server_name  us2.ttan.gq;
 
-    ssl_certificate    /etc/letsencrypt/live/example.com/fullchain.pem;
-    ssl_certificate_key    /etc/letsencrypt/live/example.com/privkey.pem;
+    ssl_certificate    /etc/letsencrypt/live/us2.ttan.gq/fullchain.pem;
+    ssl_certificate_key    /etc/letsencrypt/live/us2.ttan.gq/privkey.pem;
     ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
     ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:HIGH:!aNULL:!MD5:!RC4:!DHE;
     ssl_prefer_server_ciphers on;
