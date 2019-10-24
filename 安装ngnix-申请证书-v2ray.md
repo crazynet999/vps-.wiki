@@ -21,6 +21,31 @@ sudo systemctl start nginx
 http://your_server_ip
 ````
 
+# # 申请证书 https://certbot.eff.org 
+我这里是到以上网站去，按照网站提供的官方方法
+````
+sudo apt-get update
+sudo apt-get install software-properties-common
+sudo add-apt-repository universe
+sudo add-apt-repository ppa:certbot/certbot
+sudo apt-get update
+
+sudo apt-get install certbot python-certbot-nginx
+
+sudo certbot certonly --nginx  #仅安装证书
+
+# 证书自动更新
+crontab -e
+#添加：
+10 1 * */2 * certbot renew --pre-hook "systemctl stop nginx" --post-hook "systemctl start nginx"
+
+这个 cron 计划，意思是 每隔两个月的凌晨 1:10 执行更新操作。
+--pre-hook 这个参数表示执行更新操作之前要做的事情，因为我用的 --standalone 模式的证书，所以需要停止 nginx 服务，解除端口占用。
+--post-hook 这个参数表示执行更新操作完成后要做的事情，这里就恢复 nginx 服务的启用。
+````
 
 
 
+
+````
+vi /etc/nginx/conf.d/v2ray.conf
