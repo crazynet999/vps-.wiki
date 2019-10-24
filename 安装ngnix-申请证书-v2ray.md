@@ -21,7 +21,7 @@ sudo systemctl start nginx
 http://your_server_ip
 ````
 
-# # 申请证书 https://certbot.eff.org 
+# # 申请证书 https://certbot.eff.org 参考网址[链接](https://segmentfault.com/a/1190000012343679)
 我这里是到以上网站去，按照网站提供的官方方法
 ````
 sudo apt-get update
@@ -75,7 +75,7 @@ location /ray {
 }
 ````
 
-
+客户端、服务器、nginx三个文件的路径要一致
 
 
 
