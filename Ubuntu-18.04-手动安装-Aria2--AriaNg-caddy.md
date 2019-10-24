@@ -2,6 +2,7 @@
 * [caddy官方脚本一键安装与使用](https://medium.com/@jestem/caddy%E5%AE%98%E6%96%B9%E8%84%9A%E6%9C%AC%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8-1e6d25154804)
 * [Ubuntu 18.04 手动安装 Aria2 并使用 AriaNg 进行下载管理](https://timelate.com/archives/install-aria2-and-ariang-on-ubuntu.html)
 * [基于v2ray的websocket+tls+web实现安全网络代理](https://www.conum.cn/share/191.html)https://www.conum.cn/share/191.html
+* caddy 安装与配置[caddy 安装与配置](https://tophat.top/posts/47d46cc9.html)
 
 第一步：安装Aria2
 第二步：安装ariaNG
