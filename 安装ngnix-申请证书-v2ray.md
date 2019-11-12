@@ -33,6 +33,7 @@ sudo apt-get update
 sudo apt-get install certbot python-certbot-nginx
 
 sudo certbot certonly --nginx  #仅安装证书
+sudo certbot certonly --nginx -d pr.ttan.wang #指定安装证书，可以增加不同证书
 
 # 证书自动更新
 crontab -e
