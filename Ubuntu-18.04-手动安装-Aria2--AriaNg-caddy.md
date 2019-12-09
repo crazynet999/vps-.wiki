@@ -264,6 +264,6 @@ www.google.com
 ````
 sudo chown www-data:www-data /var/log/caddy
 ````
-
+![https://github.com/crazynet999/vps-/blob/master/caddy%E8%AE%BE%E7%BD%AE.png](https://github.com/crazynet999/vps-/blob/master/caddy%E8%AE%BE%E7%BD%AE.png)
 
 
