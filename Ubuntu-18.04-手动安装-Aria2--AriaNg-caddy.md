@@ -199,7 +199,7 @@ mkdir /var/www/AriaNg && cd /var/www/AriaNg
 然后解压缩拷贝到目录下，更改文件名为：AriaNg
 
 
-安装Caddy
+## 安装Caddy
 
 官方脚本安装 [链接，下载安装链接生成页面](https://caddyserver.com/v1/download)
 选择点击下面的就可以安装
@@ -276,5 +276,6 @@ Environment=CLOUDFLARE_EMAIL=xxx@xxx.xxx   # 添加CLOUDFLARE用户邮箱
 Environment=CLOUDFLARE_API_KEY=xxx         # 添加CLOUDFLARE的Global API Key。My Profile > API Keys
 ````
 3. 折腾过后建议用acme.sh 工具申请，然后指定证书方式
-4. [Let's Encrypt 泛域名证书申请及配置](https://learnku.com/articles/13496/lets-encrypt-pan-domain-name-application-and-configuration)[acme.sh说明](https://github.com/Neilpang/acme.sh/wiki/%E8%AF%B4%E6%98%8E)
-5. [使用Caddy申请免费的Let’s Encrypt泛域名SSL证书](https://www.moerats.com/archives/900/)
+4. [Let's Encrypt 泛域名证书申请及配置](https://learnku.com/articles/13496/lets-encrypt-pan-domain-name-application-and-configuration)
+5. [acme.sh说明](https://github.com/Neilpang/acme.sh/wiki/%E8%AF%B4%E6%98%8E)
+6. [使用Caddy申请免费的Let’s Encrypt泛域名SSL证书](https://www.moerats.com/archives/900/)
