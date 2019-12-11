@@ -276,6 +276,23 @@ Environment=CLOUDFLARE_EMAIL=xxx@xxx.xxx   # 添加CLOUDFLARE用户邮箱
 Environment=CLOUDFLARE_API_KEY=xxx         # 添加CLOUDFLARE的Global API Key。My Profile > API Keys
 ````
 3. 折腾过后建议用acme.sh 工具申请，然后指定证书方式
+
+DNS API方式申请，简单
+
+https://github.com/Neilpang/acme.sh/wiki/dnsapi
+````
+DNSPod.cn Option:
+DNSPod.cn域API选项要求您首先登录帐户以获得DNSPod API密钥和ID。
+
+export DP_Id="1234"
+export DP_Key="sADDsdasdgdsf"
+好的，让我们现在颁发证书：
+
+acme.sh --issue --dns dns_dp -d example.com -d www.example.com
+DP_Id和DP_Key将被保存~/.acme.sh/account.conf，需要时会被重用。
+
+````
+
 4. [Let's Encrypt 泛域名证书申请及配置](https://learnku.com/articles/13496/lets-encrypt-pan-domain-name-application-and-configuration)
 5. [acme.sh说明](https://github.com/Neilpang/acme.sh/wiki/%E8%AF%B4%E6%98%8E)
 6. [使用Caddy申请免费的Let’s Encrypt泛域名SSL证书](https://www.moerats.com/archives/900/)
