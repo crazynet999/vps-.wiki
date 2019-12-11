@@ -301,5 +301,15 @@ DP_Id和DP_Key将被保存~/.acme.sh/account.conf，需要时会被重用。
 5. [acme.sh说明](https://github.com/Neilpang/acme.sh/wiki/%E8%AF%B4%E6%98%8E)
 6. [使用Caddy申请免费的Let’s Encrypt泛域名SSL证书](https://www.moerats.com/archives/900/)
 
+
+https://github.com/Neilpang/acme.sh/wiki/%E8%AF%B4%E6%98%8E
+提示：目前使用为全局，但是没有指定证书，是不是直接用以下，未知。
+````
+acme.sh  --installcert  -d  <domain>.com   \
+        --key-file   /etc/ssl/caddy/acme/acme-v02.api.letsencrypt.org/sites/ttan.top/ttan.top.key \
+        --fullchain-file /etc/ssl/caddy/acme/acme-v02.api.letsencrypt.org/sites/ttan.top/fullchain.cer \
+        --reloadcmd  "service nginx force-reload"
+````
+
 删除：acme.sh 然后执行 acme.sh --uninstall
 然后再删除 ~/.acme.sh/ 目录.
