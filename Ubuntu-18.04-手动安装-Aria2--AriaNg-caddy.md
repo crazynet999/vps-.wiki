@@ -299,3 +299,6 @@ DP_Id和DP_Key将被保存~/.acme.sh/account.conf，需要时会被重用。
 4. [Let's Encrypt 泛域名证书申请及配置](https://learnku.com/articles/13496/lets-encrypt-pan-domain-name-application-and-configuration)
 5. [acme.sh说明](https://github.com/Neilpang/acme.sh/wiki/%E8%AF%B4%E6%98%8E)
 6. [使用Caddy申请免费的Let’s Encrypt泛域名SSL证书](https://www.moerats.com/archives/900/)
+
+删除：acme.sh 然后执行 acme.sh --uninstall
+然后再删除 ~/.acme.sh/ 目录.
