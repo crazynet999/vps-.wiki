@@ -279,7 +279,8 @@ Environment=CLOUDFLARE_API_KEY=xxx         # 添加CLOUDFLARE的Global API Key�
 
 DNS API方式申请，简单
 ````
-apt-get install socat
+apt-get install socat  #安装依赖
+curl https://get.acme.sh | sh  #安装
 
 ````
 https://github.com/Neilpang/acme.sh/wiki/dnsapi
