@@ -278,7 +278,10 @@ Environment=CLOUDFLARE_API_KEY=xxx         # 添加CLOUDFLARE的Global API Key�
 3. 折腾过后建议用acme.sh 工具申请，然后指定证书方式
 
 DNS API方式申请，简单
+````
+apt-get install socat
 
+````
 https://github.com/Neilpang/acme.sh/wiki/dnsapi
 ````
 DNSPod.cn Option:
