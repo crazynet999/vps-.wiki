@@ -3,7 +3,7 @@ https://github.com/MoeClub/OneList  新链接，用这个
 oneindex
 https://github.com/donwa/oneindex
 
-### 1、安装 官方链接：https://github.com/0oVicero0/OneList/
+### 1、安装 官方链接：
 
 
 ````
