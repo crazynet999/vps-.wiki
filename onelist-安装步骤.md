@@ -1,3 +1,5 @@
+https://github.com/MoeClub/OneList  新链接，用这个
+
 oneindex
 https://github.com/donwa/oneindex
 
