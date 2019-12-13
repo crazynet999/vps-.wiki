@@ -104,10 +104,10 @@ DP_Id和DP_Key将被保存~/.acme.sh/account.conf，需要时会被重用。
 https://github.com/Neilpang/acme.sh/wiki/%E8%AF%B4%E6%98%8E
 提示：目前使用为全局，但是没有指定证书，是不是直接用以下，未知。
 ````
-acme.sh  --installcert  -d  <domain>.com   \
-        --key-file   /etc/ssl/caddy/acme/acme-v02.api.letsencrypt.org/sites/ttan.top/ttan.top.key \
-        --fullchain-file /etc/ssl/caddy/acme/acme-v02.api.letsencrypt.org/sites/ttan.top/fullchain.cer \
-        --reloadcmd  "service nginx force-reload"
+acme.sh  --installcert  -d  263263.xyz   \
+        --key-file   /etc/caddy/263263.xyz/263263.xyz.key \
+        --fullchain-file /etc/caddy/263263.xyz/fullchain.cer \
+        --reloadcmd  "service caddy force-reload"
 ````
 
 删除：acme.sh 然后执行 acme.sh --uninstall
