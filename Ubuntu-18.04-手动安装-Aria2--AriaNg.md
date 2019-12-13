@@ -195,5 +195,5 @@ Aria2 简单配置信息：
 ````
 mkdir /var/www/AriaNg && cd /var/www/AriaNg
 ````
-直接在https://ariang.mayswind.net/下载 daily build，
+直接在https://ariang.mayswind.net/   下载 daily build，
 然后解压缩拷贝到目录下，更改文件名为：AriaNg
