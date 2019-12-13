@@ -102,7 +102,8 @@ DP_Id和DP_Key将被保存~/.acme.sh/account.conf，需要时会被重用。
 
 
 https://github.com/Neilpang/acme.sh/wiki/%E8%AF%B4%E6%98%8E
-提示：目前使用为全局，但是没有指定证书，是不是直接用以下，未知。
+
+用以下方式拷贝证书到相应目录，其中/etc/ssl/caddy目录要给予777权限
 ````
 acme.sh  --installcert  -d  263263.xyz   \
         --key-file   /etc/ssl/caddy/263263.xyz/263263.xyz.key \
