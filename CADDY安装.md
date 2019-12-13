@@ -105,8 +105,8 @@ https://github.com/Neilpang/acme.sh/wiki/%E8%AF%B4%E6%98%8E
 提示：目前使用为全局，但是没有指定证书，是不是直接用以下，未知。
 ````
 acme.sh  --installcert  -d  263263.xyz   \
-        --key-file   /etc/caddy/263263.xyz/263263.xyz.key \
-        --fullchain-file /etc/caddy/263263.xyz/fullchain.cer \
+        --key-file   /etc/ssl/caddy/263263.xyz/263263.xyz.key \
+        --fullchain-file /etc/ssl/caddy/263263.xyz/fullchain.cer \
         --reloadcmd  "service caddy force-reload"
 ````
 
