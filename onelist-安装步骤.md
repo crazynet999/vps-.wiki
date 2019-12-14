@@ -20,6 +20,8 @@ git clone https://github.com/MoeClub/OneList.git
 cd OneList
 # 运行
 python3 OneList.py
+#输入得到的code
+python3 app.py
 # 默认监听 127.0.0.1:5288 , 可在 app.py 中自行更改.
 ````
 
