@@ -90,5 +90,5 @@ esac
  
 exit 0
 ````
-
+防止挂载满盘需设定：挂载目录和上传目录为不同目录
 ### 原文网址[网址](https://www.centos.bz/2019/02/在centos-7上使用rclone挂载onedrive网盘/)
