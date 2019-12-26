@@ -34,7 +34,7 @@ nohup python3 /root/OneList/app.py &
 
 ### Golang版的OneList   https://github.com/MoeClub/OneList/tree/master/WriteByGolang
 
-注意要设定相应的环境变量 在官方网站右键打开链接取得code
+注意要设定相应的环境变量 在官方网站右键打开链接取得code 要赋予OneList权限
 
 仅需要OneList和index.html两个文件即可，目录在
 OneList：OneList/WriteByGolang/amd64/linux/
@@ -44,6 +44,6 @@ OneList -a "url" -s "/onedrive01"
 # 保证 config.json 和 index.html 同目录, 直接运行.
 $ OneList
 # 监听公网 5288 端口
-nohup OneList -bind 127.0.0.1 -port 5288   #要添加到开机启动
+nohup /root/OneList/OneList -bind 127.0.0.1 -port 5288 &   #要添加到开机启动
 ````
 详细地址：[https://www.moerats.com/archives/906/](https://www.moerats.com/archives/906/)https://www.moerats.com/archives/906/
