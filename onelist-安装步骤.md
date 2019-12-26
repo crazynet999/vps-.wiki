@@ -32,7 +32,10 @@ nohup python3 /root/OneList/app.py &
 
 ````
 
-# Golang版的OneList   https://github.com/MoeClub/OneList/tree/master/WriteByGolang
+### Golang版的OneList   https://github.com/MoeClub/OneList/tree/master/WriteByGolang
+
+注意要设定相应的环境变量 在官方网站右键打开链接取得code
+
 仅需要OneList和index.html两个文件即可，目录在
 OneList：OneList/WriteByGolang/amd64/linux/
 index.html：OneList/WriteByGolang/
