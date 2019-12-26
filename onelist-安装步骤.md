@@ -32,4 +32,15 @@ nohup python3 /root/OneList/app.py &
 
 ````
 
+# Golang版的OneList   https://github.com/MoeClub/OneList/tree/master/WriteByGolang
+仅需要OneList和index.html两个文件即可，目录在
+OneList：OneList/WriteByGolang/amd64/linux/
+index.html：OneList/WriteByGolang/
+````
+OneList -a "url" -s "/onedrive01"
+# 保证 config.json 和 index.html 同目录, 直接运行.
+$ OneList
+# 监听公网 80 端口
+$ OneList -bind 0.0.0.0 -port 80
+````
 详细地址：[https://www.moerats.com/archives/906/](https://www.moerats.com/archives/906/)https://www.moerats.com/archives/906/
