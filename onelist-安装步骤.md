@@ -43,7 +43,7 @@ index.html：OneList/WriteByGolang/
 OneList -a "url" -s "/onedrive01"
 # 保证 config.json 和 index.html 同目录, 直接运行.
 $ OneList
-# 监听公网 80 端口
-$ OneList -bind 0.0.0.0 -port 80
+# 监听公网 5288 端口
+nohup OneList -bind 127.0.0.1 -port 5288   #要添加到开机启动
 ````
 详细地址：[https://www.moerats.com/archives/906/](https://www.moerats.com/archives/906/)https://www.moerats.com/archives/906/
