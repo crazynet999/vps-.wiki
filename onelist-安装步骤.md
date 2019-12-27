@@ -38,7 +38,14 @@ nohup python3 /root/OneList/app.py &
 
 仅需要OneList和index.html两个文件即可，目录在
 OneList：OneList/WriteByGolang/amd64/linux/
+
 index.html：OneList/WriteByGolang/
+
+用：
+````
+wget https://github.com/MoeClub/OneList/raw/master/Rewrite/amd64/linux/OneList
+wget https://raw.githubusercontent.com/MoeClub/OneList/master/Rewrite/index.html
+````
 ````
 OneList -a "url" -s "/onedrive01"
 # 保证 config.json 和 index.html 同目录, 直接运行.
