@@ -32,7 +32,7 @@ nohup python3 /root/OneList/app.py &
 
 ````
 
-### Golang版的OneList   https://github.com/MoeClub/OneList/tree/master/WriteByGolang
+### Golang版的OneList   https://github.com/MoeClub/OneList/tree/master/Rewrite
 
 注意要设定相应的环境变量 在官方网站右键打开链接取得code 要赋予OneList权限
 
