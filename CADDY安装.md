@@ -110,6 +110,11 @@ acme.sh  --installcert  -d  263263.xyz   \
         --fullchain-file /etc/ssl/caddy/263263.xyz/fullchain.cer \
         --reloadcmd  "service caddy force-reload"
 ````
-
+````
+acme.sh  --installcert  -d  ttan.top   \
+> --key-file   /etc/caddy/ttan.top/ttan.top.key \
+> --fullchain-file /etc/caddy/ttan.top/fullchain.cer \
+> --reloadcmd  "service caddy force-reload"
+````
 删除：acme.sh 然后执行 acme.sh --uninstall
 然后再删除 ~/.acme.sh/ 目录.
