@@ -112,9 +112,21 @@ acme.sh  --installcert  -d  263263.xyz   \
 ````
 ````
 acme.sh  --installcert  -d  ttan.top   \
-> --key-file   /etc/caddy/ttan.top/ttan.top.key \
-> --fullchain-file /etc/caddy/ttan.top/fullchain.cer \
-> --reloadcmd  "service caddy force-reload"
+--key-file   /etc/caddy/ttan.top/ttan.top.key \
+--fullchain-file /etc/caddy/ttan.top/fullchain.cer \
+--reloadcmd  "service caddy force-reload"
 ````
 删除：acme.sh 然后执行 acme.sh --uninstall
 然后再删除 ~/.acme.sh/ 目录.
+````
+#1.更新acme.sh
+acme.sh --upgrade
+
+#2.查看所有本地证书
+acme.sh --showcsr 
+
+#3.指定证书更新：
+acme.sh --renew  -d domain.com 
+#或者自动更新所有需更新的证书（参考：https://www.firegod.cn/2018/07/acme_sh-request-cert/）
+acme.sh --renew-all
+````
