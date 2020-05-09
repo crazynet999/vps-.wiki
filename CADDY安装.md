@@ -90,7 +90,7 @@ DNSPod.cn域API选项要求您首先登录帐户以获得DNSPod API密钥和ID�
 export DP_Id="1234"
 export DP_Key="sADDsdasdgdsf"
 好的，让我们现在颁发证书：
-acme.sh --issue -d ttan.top -d www.ttan.top
+
 acme.sh --issue --dns dns_dp -d example.com -d www.example.com
 DP_Id和DP_Key将被保存~/.acme.sh/account.conf，需要时会被重用。
 
