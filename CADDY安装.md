@@ -118,6 +118,8 @@ acme.sh  --installcert  -d  ttan.top   \
 ````
 删除：acme.sh 然后执行 acme.sh --uninstall
 然后再删除 ~/.acme.sh/ 目录.
+
+[手动更新证书](https://www.log-ing.com/%E6%89%8B%E5%8A%A8%E6%9B%B4%E6%96%B0acme-sh%E4%BB%A5%E5%8F%8Alets-encrypt%E7%9A%84ssl%E8%AF%81%E4%B9%A6/)
 ````
 #1.更新acme.sh
 acme.sh --upgrade
