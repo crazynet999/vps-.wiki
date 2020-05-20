@@ -37,3 +37,30 @@ sudo systemctl start shadowsocks-libev      # for systemd
 
 sudo systemctl enable shadowsocks-libev #开机启动
 sudo systemctl disable
+
+方法2. 使用脚本自动编译deb安装，适用于Debian (>=8) / Ubuntu 14.04 (Trusty) / 16.04 (Xenial) / 16.10 / Higher
+
+（会自动编译安装所有依赖包，并同时安装simpleobfs plugin）
+````
+mkdir ./build-area
+cd build-area
+wget https://github.com/shadowsocks/shadowsocks-libev/raw/master/scripts/build_deb.sh
+chmod +x build_deb.sh
+./build_deb.sh all
+````
+
+方法3. 手动编译安装（Ubuntu 16.04 / Debian 8及以上），在你需要从最新master源码编译时候可以使用这种方式。
+
+先通过git下载源码：
+````
+git clone https://github.com/shadowsocks/shadowsocks-libev.git
+cd shadowsocks-libev
+git submodule update --init --recursive
+````
+安装必须的包：
+````
+sudo apt-get install --no-install-recommends autoconf automake \
+    debhelper pkg-config asciidoc xmlto libpcre3-dev apg pwgen rng-tools \
+    libev-dev libc-ares-dev dh-autoreconf libsodium-dev libmbedtls-dev
+````
+https://cokebar.info/archives/767
