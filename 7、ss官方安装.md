@@ -86,12 +86,6 @@ password：密码
 method：加密方式 所有支持的加密方式请参照官方文档。这里本人推荐只使用支持AEAD的加密方式，包括以下五种： aes-128-gcm/aes-192-gcm/aes-256-gcm/chacha20-ietf-poly1305/xchacha20-ietf-poly1305
 ````
 ````
-
-2
-3
-4
-5
-6
 # Start
 sudo systemctl start shadowsocks-libev.service
 # Stop
