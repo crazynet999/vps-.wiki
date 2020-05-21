@@ -66,11 +66,11 @@ sudo apt-get install --no-install-recommends autoconf automake \
 配置文件为：/etc/shadowsocks-libev/config.json，格式说明：
 ````
 {
-	"server":"example.com or X.X.X.X",
+	"server":"0.0.0.0",
 	"mode":"tcp_and_udp",
-	"server_port":443,
-	"password":"password",
-	"method":"aes-128-gcm",
+	"server_port":10000,
+	"password":"DRLDRLDRL",
+	"method":"chacha20-ietf-poly1305",
 	"fast_open":true,
 	"timeout":60
 }
