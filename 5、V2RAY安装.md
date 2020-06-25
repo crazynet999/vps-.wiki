@@ -3,7 +3,7 @@
 ```
 sudo apt-get update  
 sudo apt-get install wget  
-sudo apt-get install vim
+sudo apt-get install vim -y
 apt-get update -y && apt-get install curl -y
 bash <(curl -L -s https://install.direct/go.sh)  
 ```
