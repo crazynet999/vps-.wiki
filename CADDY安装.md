@@ -132,3 +132,4 @@ acme.sh --renew  -d 263263.xyz -d *.263263.xyz
 #或者自动更新所有需更新的证书（参考：https://www.firegod.cn/2018/07/acme_sh-request-cert/）
 acme.sh --renew-all
 ````
+https://tophat.top/posts/98b102d8.html
