@@ -133,3 +133,15 @@ acme.sh --renew  -d 263263.xyz -d *.263263.xyz
 acme.sh --renew-all
 ````
 https://tophat.top/posts/98b102d8.html
+
+````
+#添加caddy官方的软件源，更新软件包并安装caddy v2
+echo "deb [trusted=yes] https://apt.fury.io/caddy/ /" \
+    | sudo tee -a /etc/apt/sources.list.d/caddy-fury.list
+sudo apt update
+sudo apt install caddy
+
+caddy version
+
+````
+
