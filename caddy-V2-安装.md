@@ -15,3 +15,15 @@ caddy version
 ````
 https://tophat.top/posts/98b102d8.html
 
+
+````
+sudo systemctl daemon-reload
+sudo systemctl enable caddy
+sudo systemctl start caddy
+sudo systemctl restart caddy
+sudo systemctl status caddy
+sudo systemctl stop caddy
+````
+
+
+
