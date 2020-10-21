@@ -25,5 +25,10 @@ sudo systemctl status caddy
 sudo systemctl stop caddy
 ````
 
+Caddy 2生成的SSL证书默认路径
 
+````
+/var/lib/caddy/.local/share/caddy/certificates/acme-v02.api.letsencrypt.org-directory/example.com/example.com.crt
+/var/lib/caddy/.local/share/caddy/certificates/acme-v02.api.letsencrypt.org-directory/example.com/example.com.key 
+````
 
