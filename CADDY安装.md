@@ -135,13 +135,17 @@ acme.sh --renew-all
 https://tophat.top/posts/98b102d8.html
 
 ````
-#添加caddy官方的软件源，更新软件包并安装caddy v2
-echo "deb [trusted=yes] https://apt.fury.io/caddy/ /" \
-    | sudo tee -a /etc/apt/sources.list.d/caddy-fury.list
-sudo apt update
-sudo apt install caddy
+如果你使用官方脚本下载的caddy:
 
-caddy version
+curl https://getcaddy.com | bash -s personal
+那么Caddy的二进制文件存放在目录/usr/local/bin/caddy中，如果是手动安装，可能在目录/usr/bin/caddy中。
 
+删除方法是删除二进制文件并停止服务:
+
+rm /usr/local/bin/caddy
+systemctl disable caddy.service
+记得手动kill进程，卸载即可完成。
+
+还要删除etc下的caddy.serve
 ````
 
