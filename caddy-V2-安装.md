@@ -42,8 +42,13 @@ tar -C /usr/local -xzf go1.15.3.linux-amd64.tar.gz
 export PATH=$PATH:/usr/local/go/bin
 
 检查go 版本：go version
+
+如何在Caddy 2中使用DNS提供程序模块，模块地址：
+https://caddy.community/t/how-to-use-dns-provider-modules-in-caddy-2/8148
+
 ````
 编译安装caddy
+xcaddy工具下载地址：https://github.com/caddyserver/xcaddy/releases
 运行：
 go get -u github.com/caddyserver/xcaddy/cmd/xcaddy
 编译
@@ -54,9 +59,17 @@ xcaddy build启动错误则添加到变量：export PATH=$PATH:/xaddy所在目�
 mv caddy /usr/bin/caddy
 
 到官方网站下载文件caddy.service,网址：https://github.com/caddyserver/dist/tree/master/init
-拷贝到：/etc/systemd/system/目录下，caddy.service要修改刚刚放的caddy和配置文件Caddyfile的路径，保持一致。
+拷贝到：/etc/systemd/system/目录下，
+caddy.service要修改刚刚放的caddy和配置文件Caddyfile的路径，保持一致。
 
+````
+````
+sudo systemctl daemon-reload
+sudo systemctl enable caddy
+sudo systemctl start caddy
+systemctl status caddy
 
+````
 
 
 
