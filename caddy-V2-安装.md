@@ -41,5 +41,23 @@ tar -C /usr/local -xzf go1.15.3.linux-amd64.tar.gz
 然后添加变量环境（或者在/etc/profile直接添加）
 export PATH=$PATH:/usr/local/go/bin
 
-检查go 版本
+检查go 版本：go version
 ````
+编译安装caddy
+运行：
+go get -u github.com/caddyserver/xcaddy/cmd/xcaddy
+编译
+xcaddy build --with github.com/caddy-dns/cloudflare
+xcaddy build启动错误则添加到变量：export PATH=$PATH:/xaddy所在目录
+运行完毕，会在你所在目录下生成一个caddy文件，如果是在根目录运行，则在/root/下
+拷贝到/usr/bin/caddy下
+mv caddy /usr/bin/caddy
+
+到官方网站下载文件caddy.service,网址：https://github.com/caddyserver/dist/tree/master/init
+拷贝到：/etc/systemd/system/目录下，caddy.service要修改刚刚放的caddy和配置文件Caddyfile的路径，保持一致。
+
+
+
+
+
+
