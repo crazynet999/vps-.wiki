@@ -63,13 +63,8 @@ mv caddy /usr/bin/caddy
 caddy.service要修改刚刚放的caddy和配置文件Caddyfile的路径，保持一致。
 
 ````
-````
-sudo systemctl daemon-reload
-sudo systemctl enable caddy
-sudo systemctl start caddy
-systemctl status caddy
 
-````
+
 
 
 
