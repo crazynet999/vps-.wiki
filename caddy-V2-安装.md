@@ -47,6 +47,7 @@ export PATH=$PATH:/usr/local/go/bin
 https://caddy.community/t/how-to-use-dns-provider-modules-in-caddy-2/8148
 
 ````
+````
 编译安装caddy
 xcaddy工具下载地址：https://github.com/caddyserver/xcaddy/releases
 运行：
