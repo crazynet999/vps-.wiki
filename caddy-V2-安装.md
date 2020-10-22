@@ -32,3 +32,14 @@ Caddy 2生成的SSL证书默认路径
 /var/lib/caddy/.local/share/caddy/certificates/acme-v02.api.letsencrypt.org-directory/example.com/example.com.key 
 ````
 
+GO的安装：https://golang.org/doc/install#install
+先下载：文中的链接（目前是1.15.3的版本）
+然后解压：
+````
+tar -C /usr/local -xzf go1.15.3.linux-amd64.tar.gz
+一般解压缩到（在该/usr/local目录下进行解压）：/usr/local
+然后添加变量环境（或者在/etc/profile直接添加）
+export PATH=$PATH:/usr/local/go/bin
+
+检查go 版本
+````
