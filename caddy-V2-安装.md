@@ -69,6 +69,7 @@ caddy.service要修改刚刚放的caddy和配置文件Caddyfile的路径，保�
 Caddy2 编译安装 Cloudflare DNS自动申请证书教程:https://cutenico.best/posts/blogs/caddy2-compile-cloudflare-dns/
 CLOUDFLARE_API_TOKEN(不是密匙):https://github.com/caddy-dns/cloudflare/issues/1
 Caddy2教程：添加插件，配置webdav等:https://www.yumenaka.net/2020/09/01/caddy2_with_plugin/#-xcaddy
+https://caddyserver.com/docs/caddyfile/directives/tls
 
 
 
