@@ -13,6 +13,20 @@ bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/
 bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh) --remove
 ```
 ````
+修改 Log 权限
+nobody:nogroup
+$ id nobody
+
+uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)
+# chown -R nobody:nogroup /var/log/v2ray/
+nobody:nobody
+$ id nobody
+
+uid=65534(nobody) gid=65534(nobody) groups=65534(nobody)
+# chown -R nobody:nobody /var/log/v2ray/
+````
+
+````
 # systemctl start v2ray
 # systemctl status v2ray
 ````
