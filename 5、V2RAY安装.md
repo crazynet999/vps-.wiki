@@ -1,4 +1,26 @@
+已经有新安装方式，
+https://github.com/v2fly/fhs-install-v2ray
 
+```
+sudo apt-get update  
+sudo apt-get install wget  
+sudo apt-get install vim -y
+apt-get update -y && apt-get install curl -y
+bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)  
+
+移除：
+
+bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh) --remove
+```
+````
+# systemctl start v2ray
+# systemctl status v2ray
+````
+迁移
+https://github.com/v2fly/fhs-install-v2ray/wiki/Migrate-from-the-old-script-to-this-zh-Hans-CN
+
+
+以下是以前安装方式……已弃用
 
 ```
 sudo apt-get update  
