@@ -62,3 +62,7 @@ make -j$(($(nproc) + 1)) V=s
 
 ````
 备注：帖子里面说如果运行错误，则运行：source /etc/environment
+
+
+openWRT修改IP
+vi etc/config/network
