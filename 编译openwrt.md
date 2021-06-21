@@ -1,0 +1,35 @@
+全程科学上网
+
+
+帖子：
+https://github.com/coolsnowwolf/lede
+https://www.right.com.cn/forum/thread-4073227-1-2.html
+https://www.right.com.cn/forum/thread-4070537-1-1.html
+https://www.right.com.cn/forum/thread-344825-1-1.html
+ 
+
+````
+sudo apt-get update
+
+sudo apt-get -y install build-essential asciidoc binutils bzip2 gawk gettext git libncurses5-dev libz-dev patch python3 python2.7 unzip zlib1g-dev lib32gcc1 libc6-dev-i386 subversion flex uglifyjs git-core gcc-multilib p7zip p7zip-full msmtp libssl-dev texinfo libglib2.0-dev xmlto qemu-utils upx libelf-dev autoconf automake libtool autopoint device-tree-compiler g++-multilib antlr3 gperf wget curl swig rsync
+
+git clone https://github.com/coolsnowwolf/lede
+cd lede
+
+feeds.conf.default 修改这个，添加源，位置位于：
+C:\Users\用户名\AppData\Local\Packages\CanonicalGroupLimited.Ubuntu18.04onWindows_一堆字母数字\LocalState\rootfs\home\用户名\lede
+添加
+src-git helloworld https://github.com/fw876/helloworld
+src-git kenzo https://github.com/kenzok8/openwrt-packages
+src-git small https://github.com/kenzok8/small
+
+./scripts/feeds update -a
+./scripts/feeds install -a
+make menuconfig
+
+根据需求选择插件
+
+make -j8 download V=s #下载dl库
+make -j1 V=s          #-j1 后面是线程数。第一次编译推荐用单线程）即可开始编译你要的固件了
+
+
