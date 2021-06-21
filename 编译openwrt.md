@@ -32,5 +32,33 @@ make menuconfig
 make -j8 download V=s #下载dl库
 make -j1 V=s          #-j1 后面是线程数。第一次编译推荐用单线程）即可开始编译你要的固件了
 
+编译完成后输出路径：bin/targets
+````
+
+二次编译
 
 ````
+如果需要更改配置：
+
+cd lede
+git pull
+./scripts/feeds update -a && ./scripts/feeds install -a
+# make clean      #清除旧的编译产物，在源码有大规模更新或者内核更新后执行
+# make dirclean    #清除旧的编译产物，更换架构必须执行
+rm -rf ./tmp && rm -rf .config
+make menuconfig
+make -j8 download
+make -j$(($(nproc) + 1)) V=s
+
+
+如果不需要更改配置：
+
+cd lede
+git pull
+./scripts/feeds update -a && ./scripts/feeds install -a
+make defconfig
+make -j8 download
+make -j$(($(nproc) + 1)) V=s
+
+````
+备注：帖子里面说如果运行错误，则运行：source /etc/environment
