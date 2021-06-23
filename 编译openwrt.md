@@ -28,8 +28,30 @@ src-git small https://github.com/kenzok8/small
 make menuconfig
 
 根据需求选择插件
+编译丰富插件时，建议修改下面两项默认大小，留足插件空间。（ x86/64 ）！！！
+Target Images ---> (16) Kernel partition size (in MB)                        #默认是 (16) 建议修改 (256)
+Target Images ---> (160) Root filesystem partition size (in MB)         #默认是 (160) 建议修改 (512)
 
 make -j8 download V=s #下载dl库
+
+（
+以下这个是一个帖子说的：
+下载结束检查文件完整性
+列出下载不完整的文件，根据大佬的经验，小于1k的文件基本属于不完整
+find dl -size -1024c -exec ls -l {} \;  
+
+如果存在这样的文件可以使用下面命令 删除小于1K的文件    
+find dl -size -1024c -exec rm -f {} \;
+
+然后执行下面命令重新下载检查所有文件完整      
+make download                                     
+
+没问题了就可以开始正式编译固件了
+-j1意思是使用单线程编译，新手推荐单线程编译
+make -j1 V=s  
+）
+
+
 make -j1 V=s          #-j1 后面是线程数。第一次编译推荐用单线程）即可开始编译你要的固件了
 
 编译完成后输出路径：bin/targets
