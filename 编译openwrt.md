@@ -9,7 +9,7 @@ OpenWrt MenuConfig设置和LuCI选项说明：[https://mtom.ml/827.html](https:/
 ## 一、eSir云编译教程：[https://www.right.com.cn/forum/forum.php?mod=viewthread&tid=4071048](https://www.right.com.cn/forum/forum.php?mod=viewthread&tid=4071048)
 
 
-## 二、P3TERX云编译教程[官方地址https://p3terx.com/archives/build-openwrt-with-github-actions.html](https://p3terx.com/archives/build-openwrt-with-github-actions.html)
+## 二、P3TERX云编译教程：[官方地址https://p3terx.com/archives/build-openwrt-with-github-actions.html](https://p3terx.com/archives/build-openwrt-with-github-actions.html)
 
 自编译OpenWrt 属于自己的固件：[很好的教程](https://min.news/zh-cn/technique/086e3b23b2dec5990e1733e390c92840.html?__cf_chl_jschl_tk__=b3e59a47a3c8c459bdf8b457fdc1b803ac60678e-1624495690-0-Ada95qyyzrK96BLShKVkgdfx8Qo5L73g3FrYCphplpHIJKqgO8DPvS7YnkklsgUDGLQDUMHBuTUvewNgFxfSYH6heJTTpx-f83IZAwhASkTTK70hk2sSZehLUGeVNpsKh-a8E6e2ltvrY7sWajRZmXOMz5EwZlpsmjO13v-QD8JrcMbJMFPQQu1PSTsdrWODfFdMHc9bHt1sd34dvjFAq22rjKu4dwsAx_H7ZtZrhvLWwo78QTo54ttp5Yv0-1t62tfHjehP2iTLHEAEiwFumgawutGetWvf-HQn1fhNgWyr-16C1M2EbxDfarg8CrdapFXAgl5PpaREIcW_QX2u4S4Unj16OLhlfA9Y7KiqbKFysvxx6SI8fEJMqb8QhF6QhnR-n8prXk3dS_ZLnGxhRWPskQAli3gp2wf8Cm3e0jj7fUllcs7KIzb5BJjNHyj6e30oESkgPkC3hgmpUhb06eCxT-YgaMPbPHveE_F7KfUTiCs_jIdKG0UShKv5JT9Ld7Uweq-b7ZswsZJznbMdvNg)
 
