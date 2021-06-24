@@ -6,11 +6,54 @@ P3TERX软件仓库：[https://github.com/P3TERX/Actions-OpenWrt](https://github.
 
 OpenWrt MenuConfig设置和LuCI选项说明：[https://mtom.ml/827.html](https://mtom.ml/827.html)
 
+## 一、eSir云编译教程：[https://www.right.com.cn/forum/forum.php?mod=viewthread&tid=4071048](https://www.right.com.cn/forum/forum.php?mod=viewthread&tid=4071048)
 
 
+## 二、P3TERX云编译教程[官方地址https://p3terx.com/archives/build-openwrt-with-github-actions.html](https://p3terx.com/archives/build-openwrt-with-github-actions.html)
+
+自编译OpenWrt 属于自己的固件：[很好的教程](https://min.news/zh-cn/technique/086e3b23b2dec5990e1733e390c92840.html?__cf_chl_jschl_tk__=b3e59a47a3c8c459bdf8b457fdc1b803ac60678e-1624495690-0-Ada95qyyzrK96BLShKVkgdfx8Qo5L73g3FrYCphplpHIJKqgO8DPvS7YnkklsgUDGLQDUMHBuTUvewNgFxfSYH6heJTTpx-f83IZAwhASkTTK70hk2sSZehLUGeVNpsKh-a8E6e2ltvrY7sWajRZmXOMz5EwZlpsmjO13v-QD8JrcMbJMFPQQu1PSTsdrWODfFdMHc9bHt1sd34dvjFAq22rjKu4dwsAx_H7ZtZrhvLWwo78QTo54ttp5Yv0-1t62tfHjehP2iTLHEAEiwFumgawutGetWvf-HQn1fhNgWyr-16C1M2EbxDfarg8CrdapFXAgl5PpaREIcW_QX2u4S4Unj16OLhlfA9Y7KiqbKFysvxx6SI8fEJMqb8QhF6QhnR-n8prXk3dS_ZLnGxhRWPskQAli3gp2wf8Cm3e0jj7fUllcs7KIzb5BJjNHyj6e30oESkgPkC3hgmpUhb06eCxT-YgaMPbPHveE_F7KfUTiCs_jIdKG0UShKv5JT9Ld7Uweq-b7ZswsZJznbMdvNg)
 
 
+````
+进阶篇
 
+集成更多神秘插件功能
+
+项目地址
+
+https://github.com/kenzok8/openwrt-packages
+
+openwrt 固件编译自定义主题与软件
+luci-app-openclash ------------------openclash图形
+luci-app-advancedsetting ------------------系统高级设置
+luci-theme-ifit ------------------透明主题（适配18.06修复主机名错误）
+luci-theme-atmaterial ------------------atmaterial 三合一主题（适配18.06）
+luci-app-aliddns ------------------阿里云ddns
+luci-app-eqos ------------------依IP地址限速
+luci-app-gost ------------------隐蔽的https代理
+luci-app-adguardhome ------------------去广告
+luci-app-smartdns ------------------smartdns防污染
+luci-app-passwall ------------------Lienol大神
+luci-theme-argon_new ------------------二合一适配19.07与18.06的主题
+luci-app-***-plus ------------------Lean大神
+luci-theme-opentomcat ------------------修复主机名错误（适配18.06）
+luci-theme-opentomato ------------------修复主机名错误（适配18.06）
+添加源
+
+sudo echo "src-git small https://github.com.cnpmjs.org/kenzok8/small" >> feeds.conf.default
+sudo echo "src-git kenzo https://github.com.cnpmjs.org/kenzok8/openwrt-packages" >> feeds.conf.default
+重新生成配置文件 再选择插件主题等 保存上传
+
+sudo ./scripts/feeds update -a
+sudo ./scripts/feeds install -a
+sudo make menuconfig
+github上修改 diy-part1.sh
+
+sed -i '$a src-git small https://github.com/kenzok8/small' feeds.conf.default
+sed -i '$a src-git kenzo https://github.com/kenzok8/openwrt-packages' feeds.conf.default
+添加最后两行
+
+````
 
 
 
