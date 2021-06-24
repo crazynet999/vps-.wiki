@@ -55,7 +55,7 @@ sed -i '$a src-git kenzo https://github.com/kenzok8/openwrt-packages' feeds.conf
 
 ````
 
-
+## 三、借助 GitHub Actions 的 OpenWrt 在线集成自动编译 [地址：在线集成自动编译](https://github.com/KFERMercer/OpenWrt-CI)
 
 # 本地编译
 
