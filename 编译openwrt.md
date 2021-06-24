@@ -23,30 +23,18 @@ OpenWrt MenuConfig设置和LuCI选项说明：[https://mtom.ml/827.html](https:/
 
 https://github.com/kenzok8/openwrt-packages
 
-openwrt 固件编译自定义主题与软件
-luci-app-openclash ------------------openclash图形
-luci-app-advancedsetting ------------------系统高级设置
-luci-theme-ifit ------------------透明主题（适配18.06修复主机名错误）
-luci-theme-atmaterial ------------------atmaterial 三合一主题（适配18.06）
-luci-app-aliddns ------------------阿里云ddns
-luci-app-eqos ------------------依IP地址限速
-luci-app-gost ------------------隐蔽的https代理
-luci-app-adguardhome ------------------去广告
-luci-app-smartdns ------------------smartdns防污染
-luci-app-passwall ------------------Lienol大神
-luci-theme-argon_new ------------------二合一适配19.07与18.06的主题
-luci-app-***-plus ------------------Lean大神
-luci-theme-opentomcat ------------------修复主机名错误（适配18.06）
-luci-theme-opentomato ------------------修复主机名错误（适配18.06）
 添加源
 
 sudo echo "src-git small https://github.com.cnpmjs.org/kenzok8/small" >> feeds.conf.default
 sudo echo "src-git kenzo https://github.com.cnpmjs.org/kenzok8/openwrt-packages" >> feeds.conf.default
-重新生成配置文件 再选择插件主题等 保存上传
+
+
+本地重新生成配置文件 再选择插件主题等 保存上传
 
 sudo ./scripts/feeds update -a
 sudo ./scripts/feeds install -a
 sudo make menuconfig
+
 github上修改 diy-part1.sh
 
 sed -i '$a src-git small https://github.com/kenzok8/small' feeds.conf.default
