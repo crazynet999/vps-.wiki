@@ -1,7 +1,10 @@
 采用云编译：
 esir软件仓库：[https://github.com/esirplayground/AutoBuild-OpenWrt](https://github.com/esirplayground/AutoBuild-OpenWrt)
+
 P3TERX软件仓库：[https://github.com/P3TERX/Actions-OpenWrt](https://github.com/P3TERX/Actions-OpenWrt)
+
 OpenWrt MenuConfig设置和LuCI选项说明：[https://mtom.ml/827.html](https://mtom.ml/827.html)
+
 
 
 
