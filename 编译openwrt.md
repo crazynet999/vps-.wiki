@@ -7,6 +7,18 @@ P3TERX软件仓库：[https://github.com/P3TERX/Actions-OpenWrt](https://github.
 OpenWrt MenuConfig设置和LuCI选项说明：[https://mtom.ml/827.html](https://mtom.ml/827.html)
 
 ## 一、eSir云编译教程：[https://www.right.com.cn/forum/forum.php?mod=viewthread&tid=4071048](https://www.right.com.cn/forum/forum.php?mod=viewthread&tid=4071048)
+````
+cd lede
+./scripts/diffconfig.sh > diffconfig   #导出.config定制内容
+X86_64.config           #将diffconfig的内容复制到这个文件
+
+修改：.github/workflows/Build_OP_x86_64.yml文件，增加源：
+git clone https://github.com/xiaorouji/openwrt-passwall.git package/lienol
+git clone https://github.com/kenzok8/small.git /package/kenzok8
+git clone https://github.com/kenzok8/openwrt-packages.git /package/kenzok8
+````
+
+
 
 
 ## 二、P3TERX云编译教程：[官方地址https://p3terx.com/archives/build-openwrt-with-github-actions.html](https://p3terx.com/archives/build-openwrt-with-github-actions.html)
