@@ -13,11 +13,11 @@ cd lede
 X86_64.config           #将diffconfig的内容复制到这个文件
 
 修改：.github/workflows/Build_OP_x86_64.yml文件，增加源：
-    - name: Import external feeds
+    - name: 源1
       working-directory: ./openwrt
       run: |
         git clone https://github.com/kenzok8/small.git package/kenzok8
-    - name: Import external feeds
+    - name: 源2
       working-directory: ./openwrt
       run: |
         git clone https://github.com/kenzok8/openwrt-packages.git package/kenzok8
