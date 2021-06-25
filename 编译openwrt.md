@@ -8,7 +8,7 @@ OpenWrt MenuConfig设置和LuCI选项说明：[https://mtom.ml/827.html](https:/
 
 ## 一、eSir云编译教程：[https://www.right.com.cn/forum/forum.php?mod=viewthread&tid=4071048](https://www.right.com.cn/forum/forum.php?mod=viewthread&tid=4071048)
 
-步骤：fork https://github.com/esirplayground/AutoBuild-OpenWrt》》》》》编辑：X86_64.config添加自定义配置》》》编辑Build_OP_x86_64.yml，添加源》》》编译
+步骤：fork https://github.com/esirplayground/AutoBuild-OpenWrt     》》》》》编辑：X86_64.config添加自定义配置》》》编辑Build_OP_x86_64.yml，添加源》》》编译
 ````
 cd lede
 ./scripts/diffconfig.sh > diffconfig   #导出.config定制内容
