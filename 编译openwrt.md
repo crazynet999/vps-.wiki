@@ -15,6 +15,15 @@ cd lede
 X86_64.config           #将diffconfig的内容复制到这个文件
 
 修改：.github/workflows/Build_OP_x86_64.yml文件，增加源：
+    #https://github.com/kenzok8/openwrt_Build/blob/master/.github/workflows/Lean.yml看到的
+    - name: 自定义安装源
+      working-directory: ./openwrt
+      run: |
+        git clone https://github.com/xiaorouji/openwrt-passwall package/passwall
+        git clone https://github.com/kenzok8/litte package/litte  
+
+
+
     - name: 源1
       working-directory: ./openwrt
       run: |
