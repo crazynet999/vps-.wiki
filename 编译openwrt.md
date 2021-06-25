@@ -19,8 +19,8 @@ X86_64.config           #将diffconfig的内容复制到这个文件
     - name: 自定义安装源
       working-directory: ./openwrt
       run: |
-        git clone https://github.com/xiaorouji/openwrt-passwall package/passwall
-        git clone https://github.com/kenzok8/litte package/litte  
+        git clone https://github.com/xiaorouji/openwrt-passwall.git package/passwall
+        git clone https://github.com/kenzok8/openwrt-packages.git package/openwrt-packages
 
 
 
@@ -67,11 +67,7 @@ make defconfig
 项目地址
 
 https://github.com/kenzok8/openwrt-packages
-
-添加源
-
-sudo echo "src-git small https://github.com.cnpmjs.org/kenzok8/small" >> feeds.conf.default
-sudo echo "src-git kenzo https://github.com.cnpmjs.org/kenzok8/openwrt-packages" >> feeds.conf.default
+https://github.com/xiaorouji/openwrt-passwall
 
 
 本地重新生成配置文件 再选择插件主题等 保存上传
@@ -82,6 +78,7 @@ sudo make menuconfig
 
 github上修改 diy-part1.sh
 
+sed -i '$a src-git passwall https://github.com/xiaorouji/openwrt-passwall' feeds.conf.default #软件源，理论上添加这个都够了
 sed -i '$a src-git small https://github.com/kenzok8/small' feeds.conf.default
 sed -i '$a src-git kenzo https://github.com/kenzok8/openwrt-packages' feeds.conf.default
 添加最后两行
