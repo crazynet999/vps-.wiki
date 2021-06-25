@@ -18,11 +18,11 @@ X86_64.config           #将diffconfig的内容复制到这个文件
     - name: 源1
       working-directory: ./openwrt
       run: |
-        git clone https://github.com/kenzok8/small.git package/kenzok8
+        git clone https://github.com/kenzok8/small.git package/small
     - name: 源2
       working-directory: ./openwrt
       run: |
-        git clone https://github.com/kenzok8/openwrt-packages.git package/kenzok8
+        git clone https://github.com/kenzok8/openwrt-packages.git package/openwrt-packages
 ````
 
 
@@ -31,7 +31,21 @@ X86_64.config           #将diffconfig的内容复制到这个文件
 ## 二、P3TERX云编译教程：[官方地址https://p3terx.com/archives/build-openwrt-with-github-actions.html](https://p3terx.com/archives/build-openwrt-with-github-actions.html)
 
 自编译OpenWrt 属于自己的固件：[很好的教程](https://min.news/zh-cn/technique/086e3b23b2dec5990e1733e390c92840.html?__cf_chl_jschl_tk__=b3e59a47a3c8c459bdf8b457fdc1b803ac60678e-1624495690-0-Ada95qyyzrK96BLShKVkgdfx8Qo5L73g3FrYCphplpHIJKqgO8DPvS7YnkklsgUDGLQDUMHBuTUvewNgFxfSYH6heJTTpx-f83IZAwhASkTTK70hk2sSZehLUGeVNpsKh-a8E6e2ltvrY7sWajRZmXOMz5EwZlpsmjO13v-QD8JrcMbJMFPQQu1PSTsdrWODfFdMHc9bHt1sd34dvjFAq22rjKu4dwsAx_H7ZtZrhvLWwo78QTo54ttp5Yv0-1t62tfHjehP2iTLHEAEiwFumgawutGetWvf-HQn1fhNgWyr-16C1M2EbxDfarg8CrdapFXAgl5PpaREIcW_QX2u4S4Unj16OLhlfA9Y7KiqbKFysvxx6SI8fEJMqb8QhF6QhnR-n8prXk3dS_ZLnGxhRWPskQAli3gp2wf8Cm3e0jj7fUllcs7KIzb5BJjNHyj6e30oESkgPkC3hgmpUhb06eCxT-YgaMPbPHveE_F7KfUTiCs_jIdKG0UShKv5JT9Ld7Uweq-b7ZswsZJznbMdvNg)
+### 上传的.config建议只添加修改部分 [地址](https://github.com/coolsnowwolf/lede/issues/2288)
+````
+打开自己编译目录，先和大屌源码同步一下
 
+ git pull
+ ./scripts/feeds update -a
+ ./scripts/feeds install -a
+然后执行 make menuconfig 选好后执行
+
+make defconfig
+./scripts/diffconfig.sh > seed.config
+这样配置的差异部分就写入seed.config这个文件了
+在命令行可以输入cat seed.config查看这个文件，也可以用别的软件打开
+
+````
 
 ````
 进阶篇
