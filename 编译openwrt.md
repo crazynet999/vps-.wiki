@@ -178,7 +178,14 @@ make -j$(($(nproc) + 1)) V=s
 openWRT修改IP
 vi etc/config/network
 
-
+# 安装docker
+``
+docker --vsrsion #查看版本号
+opkg update    #更新
+opkg list          #插件列表
+opkg list|grep docker      #查看docker列表
+opkg install docker         #安装
+``
 
 广东电信（202.96.128.86、202.96.128.166、202.96.134.133、202.96.128.68）
 【第一】国内外知名的公共DNS服务器（排列不分先后）：
