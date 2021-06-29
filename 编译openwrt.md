@@ -153,8 +153,8 @@ make -j1 V=s          #-j1 后面是线程数。第一次编译推荐用单线�
 
 cd lede
 git pull
-./scripts/feeds update -a && ./scripts/feeds install -a
-# make clean      #清除旧的编译产物，在源码有大规模更新或者内核更新后执行
+./scripts/feeds update -a && ./scripts/feeds install -a  #如有错误先执行 ./scripts/feeds clean 再执行本行重新拉源
+# make clean      #清除旧的编译产物，在源码有大规模更新或者内核更新后执行 
 # make dirclean    #清除旧的编译产物，更换架构必须执行
 rm -rf ./tmp && rm -rf .config
 make menuconfig
