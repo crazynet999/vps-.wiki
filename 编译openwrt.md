@@ -180,7 +180,7 @@ vi etc/config/network
 
 # 安装docker
 ``
-docker --vsrsion #查看版本号
+docker --version #查看版本号
 opkg update    #更新
 opkg list          #插件列表
 opkg list|grep docker      #查看docker列表
