@@ -181,11 +181,20 @@ vi etc/config/network
 # 安装docker
 ``
 docker --version #查看版本号
+
 opkg update    #更新
+
 opkg list          #插件列表
+
 opkg list|grep docker      #查看docker列表
+
 opkg install docker         #安装
+
 ``
+### 定时任务
+crontab -e
+
+
 
 广东电信（202.96.128.86、202.96.128.166、202.96.134.133、202.96.128.68）
 【第一】国内外知名的公共DNS服务器（排列不分先后）：
