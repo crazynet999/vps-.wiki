@@ -214,3 +214,44 @@ Google（8.8.8.8、8.8.4.4）
 OpenDNS（208.67.222.222、208.67.220.220）
 
 CNNIC-DNS（1.2.4.8、202.98.0.68）
+
+
+# openwrt添加开机运行脚本
+
+````
+1.进入/etc/init.d/目录创建脚本test
+
+vim test
+
+2.在/etc/init.d/test中按照以下格式编写shell脚本
+````
+#!/bin/sh /etc/rc.common
+START=99
+STOP=15
+
+start() {
+ .......
+}
+````
+START的值决定这个脚本的启动顺序，这里为99
+start()里执行增加的功能脚步或者写脚本启动自己的程序
+3.给脚本添加可执行权限
+
+chmod +x test
+
+4.创建一个软链接
+
+/etc/init.d/test enable
+
+文件全路径/etc/init.d/test enable的命令实质上是为脚本文件创建一个软链接，软链接存放于/etc/rc.d/下
+这时可以看到
+
+/etc/rc.d/目录下可以看到其它的启动脚本和顺序
+这样就完成了。
+可以在/etc/init.d/目录看脚本自启动状态
+
+for F in /etc/init.d/* ; do $F enabled && echo $F on || echo $F **disabled**; done
+
+执行完命令就看看到自己脚步自启动是on还是off.
+
+````
