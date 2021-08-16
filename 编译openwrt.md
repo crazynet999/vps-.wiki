@@ -225,6 +225,7 @@ vim test
 
 2.在/etc/init.d/test中按照以下格式编写shell脚本
 ````
+````
 #!/bin/sh /etc/rc.common
 START=99
 STOP=15
@@ -232,6 +233,7 @@ STOP=15
 start() {
  .......
 }
+````
 ````
 START的值决定这个脚本的启动顺序，这里为99
 start()里执行增加的功能脚步或者写脚本启动自己的程序
