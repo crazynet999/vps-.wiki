@@ -247,7 +247,9 @@ chmod +x test
 
 文件全路径/etc/init.d/test enable的命令实质上是为脚本文件创建一个软链接，软链接存放于/etc/rc.d/下
 这时可以看到
+````
 ![启动内容图片](https://github.com/crazynet999/vps-/blob/master/openwrt%E5%BC%80%E6%9C%BA%E5%90%AF%E5%8A%A8.png)
+````
 /etc/rc.d/目录下可以看到其它的启动脚本和顺序
 这样就完成了。
 可以在/etc/init.d/目录看脚本自启动状态
