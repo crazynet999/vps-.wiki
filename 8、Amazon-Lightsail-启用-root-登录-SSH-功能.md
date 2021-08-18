@@ -65,6 +65,23 @@ StrictModes yes
 
 /etc/init.d/ssh restart
 
+关闭ubuntu的防火墙
+ufw disable
+
+开启防火墙
+ufw enable
+
+卸载iptables
+apt-get remove iptables
+
+关闭ubuntu中的防火墙的其余命令
+iptables -P INPUT ACCEPT
+iptables -P FORWARD ACCEPT
+iptables -P OUTPUT ACCEPT
+iptables -F
+
+ Linux , ubuntu , 防
+
 **三、WinSCP SFTP登陆**https://blog.csdn.net/csf111/article/details/54172075
 
 1）连接
