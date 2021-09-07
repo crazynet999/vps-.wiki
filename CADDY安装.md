@@ -95,6 +95,7 @@ acme.sh --issue --dns dns_cf -d ttan.top -d *.ttan.top
 DP_Id和DP_Key将被保存~/.acme.sh/account.conf，需要时会被重用。
 
 ````
+![显示成功证书](https://github.com/crazynet999/vps-/blob/master/zhengshu.jpg)
 [Let's Encrypt 泛域名 SSL 证书——这个教程步骤对的](https://blog.iwyc.cn/ssl)
 4. [Let's Encrypt 泛域名证书申请及配置](https://learnku.com/articles/13496/lets-encrypt-pan-domain-name-application-and-configuration)
 5. [acme.sh说明](https://github.com/Neilpang/acme.sh/wiki/%E8%AF%B4%E6%98%8E)
