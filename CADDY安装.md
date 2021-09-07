@@ -91,7 +91,7 @@ export DP_Id="1234"
 export DP_Key="sADDsdasdgdsf"
 好的，让我们现在颁发证书：
 
-acme.sh --issue --dns dns_dp -d ttan.top -d *.ttan.top
+acme.sh --issue --dns dns_cf -d ttan.top -d *.ttan.top
 DP_Id和DP_Key将被保存~/.acme.sh/account.conf，需要时会被重用。
 
 ````
