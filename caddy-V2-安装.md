@@ -9,6 +9,12 @@ sudo apt update
 sudo apt install caddy
 
 ````
+https://caddyserver.com/download
+安装插件：
+Cloudflare的DNS验证需要Caddy的验证插件，而源安装的版本是不带验证插件的，需要对caddy源文件进行替换，首先去官网下载预编译插件版本源文件，注意选择插件，运行平台后下载。
+
+
+下载后上传至服务器，并移动源文件至/usr/bin/目录下。
 
 ````
 Debian，Ubuntu，Raspbian
