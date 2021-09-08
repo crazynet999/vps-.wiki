@@ -112,7 +112,7 @@ acme.sh  --installcert  -d  263263.xyz   \
 acme.sh --install-cert -d 386386.xyz \
 --key-file       /etc/caddy/key.pem  \
 --fullchain-file /etc/caddy/cert.pem \
---reloadcmd     "service nginx force-reload"
+--reloadcmd     "service caddy force-reload"
 ````
 删除：acme.sh 然后执行 acme.sh --uninstall
 然后再删除 ~/.acme.sh/ 目录.
