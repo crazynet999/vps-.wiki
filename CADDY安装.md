@@ -79,16 +79,13 @@ Environment=CLOUDFLARE_API_KEY=xxx         # 添加CLOUDFLARE的Global API Key�
 DNS API方式申请，简单
 ````
 apt-get install socat  #安装依赖
-curl https://get.acme.sh | sh  #安装,安装完之后关掉ssl窗口再打开才能启用
+curl  https://get.acme.sh | sh -s email=my@example.com  #安装,安装完之后关掉ssl窗口再打开才能启用
 
 ````
 https://github.com/Neilpang/acme.sh/wiki/dnsapi
 ````
-DNSPod.cn Option:
-DNSPod.cn域API选项要求您首先登录帐户以获得DNSPod API密钥和ID。
-
-export DP_Id="1234"
-export DP_Key="sADDsdasdgdsf"
+export CF_Key="sdfsdfsdfljlbjkljlkjsdfoiwje"
+export CF_Email="xxxx@sss.com"
 好的，让我们现在颁发证书：
 
 acme.sh --issue --dns dns_cf -d ttan.top -d *.ttan.top
