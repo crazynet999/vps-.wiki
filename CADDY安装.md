@@ -74,7 +74,7 @@ Environment=CADDYPATH=/etc/ssl/caddy
 Environment=CLOUDFLARE_EMAIL=xxx@xxx.xxx   # 添加CLOUDFLARE用户邮箱
 Environment=CLOUDFLARE_API_KEY=xxx         # 添加CLOUDFLARE的Global API Key。My Profile > API Keys
 ````
-3. 折腾过后建议用acme.sh 工具申请，然后指定证书方式 官方教程：https://github.com/acmesh-official/acme.sh/wiki/%E8%AF%B4%E6%98%8E
+# 3. 折腾过后建议用acme.sh 工具申请，然后指定证书方式 官方教程：https://github.com/acmesh-official/acme.sh/wiki/%E8%AF%B4%E6%98%8E
 
 DNS API方式申请，简单
 ````
