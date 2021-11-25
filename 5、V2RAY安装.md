@@ -45,6 +45,8 @@ bash <(curl -L -s https://install.direct/go.sh)
 ```
 说明：官方安装包V2Ray 提供了一个在 Linux 中的自动化安装脚本。这个脚本会自动检测有没有安装过 V2Ray，如果没有，则进行完整的安装和配置；如果之前安装过 V2Ray，则只更新 V2Ray 二进制程序而不更新配置
 ````
+#sudo systemctl daemon-reload
+#sudo systemctl enable v2ray
 # systemctl start v2ray
 # systemctl status v2ray
 ````
