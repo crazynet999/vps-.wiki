@@ -27,9 +27,12 @@ uid=65534(nobody) gid=65534(nobody) groups=65534(nobody)
 ````
 
 ````
+#sudo systemctl daemon-reload
+#sudo systemctl enable v2ray
 # systemctl start v2ray
 # systemctl status v2ray
 ````
+配置文件在：/usr/local/etc/v2ray
 迁移
 https://github.com/v2fly/fhs-install-v2ray/wiki/Migrate-from-the-old-script-to-this-zh-Hans-CN
 
