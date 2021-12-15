@@ -23,6 +23,8 @@ mkdir -p /data/GoogleDrive
 挂载命令
 ````
 rclone mount onedrive:rcloneod /data/GoogleDrive --copy-links --no-gzip-encoding --no-check-certificate --allow-other --allow-non-empty --umask 000
+或者，上面这个不成功下面这个成功
+rclone mount onedrive:rcloneod /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
 ````
 
 ````
