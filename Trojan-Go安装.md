@@ -43,3 +43,35 @@ vi  /usr/local/etc/trojan-go/config.json
 }
 
 ````
+
+````
+vi /etc/systemd/system/trojan-go.service
+
+````
+````
+[Unit]
+Description=Trojan-Go - An unidentifiable mechanism that helps you bypass GFW
+Documentation=https://p4gefau1t.github.io/trojan-go/
+After=network.target nss-lookup.target
+
+[Service]
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ExecStart=/usr/local/bin/trojan-go/trojan-go -config /usr/local/etc/trojan-go/config.json
+Restart=on-failure
+RestartSec=10s
+LimitNOFILE=infinity
+
+[Install]
+WantedBy=multi-user.target
+
+
+````
+````
+systemctl enable trojan-go
+systemctl start trojan-go
+systemctl restart trojan-go
+systemctl status trojan-go
+````
+
