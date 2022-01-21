@@ -78,6 +78,25 @@ mv caddy /usr/bin/caddy
 caddy.service要修改刚刚放的caddy和配置文件Caddyfile的路径，保持一致。
 
 ````
+````
+500g.386386.xyz:443 {
+    tls /etc/caddy/cert.pem /etc/caddy/key.pem
+  reverse_proxy /ray 127.0.0.1:10000 {
+        header_up -Origin
+    }
+}
+
+download.386386.xyz {
+     root * /var/www/AriaNg/AriaNg
+    file_server {
+        index index.html
+    }
+}
+
+
+
+````
+
 
 
 Caddy2 编译安装 Cloudflare DNS自动申请证书教程:https://cutenico.best/posts/blogs/caddy2-compile-cloudflare-dns/
