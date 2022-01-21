@@ -75,3 +75,18 @@ systemctl restart trojan-go
 systemctl status trojan-go
 ````
 
+caddy配置
+````
+us2.usk2ray2.ml {
+    tls crazynetcrazynet999@gmail.com
+     root * /var/www
+    file_server {
+        index index.html
+    }
+}
+
+us2.usk2ray2.ml:80 {
+    reverse_proxy 127.0.0.1:80
+}
+
+````
