@@ -9,7 +9,7 @@ unzip -o trojan-go-linux-amd64.zip -d /usr/local/bin/trojan-go
 rm trojan-go-linux-amd64.zip
 
 mkdir -p /usr/local/etc/trojan-go
-vi  /usr/local/etc/trojan-go/config.json
+vi  /usr/local/etc/trojan-go/config.json  #编辑启动文件
 
 ````
 
@@ -45,7 +45,7 @@ vi  /usr/local/etc/trojan-go/config.json
 ````
 
 ````
-vi /etc/systemd/system/trojan-go.service
+vi /etc/systemd/system/trojan-go.service #设置开启启动文件
 
 ````
 ````
