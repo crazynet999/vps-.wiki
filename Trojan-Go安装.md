@@ -77,16 +77,15 @@ systemctl status trojan-go
 
 caddy配置
 ````
-us2.usk2ray2.ml {
-    tls crazynetcrazynet999@gmail.com
-     root * /var/www
-    file_server {
-        index index.html
+us2.us0002.ml {
+  root * /usr/share/caddy
+  file_server
+  tls {
+        protocols tls1.2 tls1.3
+        ciphers TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+        curves x25519
     }
 }
 
-us2.usk2ray2.ml:80 {
-    reverse_proxy 127.0.0.1:80
-}
 
 ````
