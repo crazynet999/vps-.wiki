@@ -6,7 +6,7 @@ sudo iptables -P OUTPUT ACCEPT
 sudo iptables -F
 sudo apt-get purge netfilter-persistent
 reboot
-
+ sudo ufw disable #关闭防火墙
 ````
 
 甲骨文 服务器 Oracle Cloud 开启 root 登录
