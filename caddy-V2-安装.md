@@ -10,6 +10,13 @@ sudo apt install caddy
 
 caddy路径： /etc/caddy/Caddyfile
 ````
+````
+chown -R caddy:caddy /etc/caddy/   #给caddy用户目录的执行权限
+touch /var/log/caddy/caddy.log     #新建caddy日志文件
+chown -R caddy:caddy /var/log/caddy/caddy.log    #caddy日志文件执行权限
+````
+
+
 https://caddyserver.com/download
 安装插件：
 Cloudflare的DNS验证需要Caddy的验证插件，而源安装的版本是不带验证插件的，需要对caddy源文件进行替换，首先去官网下载预编译插件版本源文件，注意选择插件，运行平台后下载。
@@ -83,6 +90,7 @@ caddy.service要修改刚刚放的caddy和配置文件Caddyfile的路径，保�
 us.us0001.tk {
   root * /usr/share/caddy
   file_server
+  tls crazynet999@gmail.com
   tls {
         protocols tls1.2 tls1.3
         ciphers TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
