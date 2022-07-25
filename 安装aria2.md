@@ -8,26 +8,26 @@ sudo apt-get install aria2
 
 Aria2安装完还要创建Aria2的工作目录和相关文件：
 
-``
+````
 sudo mkdir /etc/aria2    #新建文件夹 
 sudo touch /etc/aria2/aria2.session    #新建session文件
 sudo chmod 777 /etc/aria2/aria2.session    #设置aria2.session可写 
 sudo nano /etc/aria2/aria2.conf    #创建aria2配置文件
 
-``
+````
 
 导入aria2.conf配置内容
 
 前台运行aria2：
-``
+````
 sudo aria2c --conf-path=/etc/aria2/aria2.conf
-``
+````
 
 按ctrl+c停止运行命令
-``
+````
 sudo aria2c --conf-path=/etc/aria2/aria2.conf -D    #后台运行命令
 
-``
+````
 
 添加aria2启动文件
 ````
