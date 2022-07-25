@@ -201,6 +201,30 @@ update-rc.d -f rcloned defaults
 
 ```
 
+# ubuntu-20 设置开机启动脚本 
+首先将rc-local.service文件复制到system目录下
+````
+cp /usr/lib/systemd/system/rc-local.service /etc/systemd/system/
+
+大家不用奇怪，ubuntu20.04中/etc/目录下是没有rc.local文件的，需要我们手动建立一个
+touch /etc/rc.local
+chmod 755 /etc/rc.local
+echo '''#!/bin/bash''' >> /etc/rc.local
+
+
+设置开机启动rc-local
+
+systemctl start rc-local
+systemctl enable rc-local
+init 6
+
+systemctl status rc-local     #查看服务已经正常开启了
+
+在rc.local中添加你开机需要自动执行的脚本
+
+````
+
+
 
 
 # ubuntu-18.04 设置开机启动脚本 
