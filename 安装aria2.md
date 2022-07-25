@@ -1,9 +1,13 @@
 安装命令
-``
+
+
+````
 sudo apt-get update
 sudo apt-get install aria2
-``
+````
+
 Aria2安装完还要创建Aria2的工作目录和相关文件：
+
 ``
 sudo mkdir /etc/aria2    #新建文件夹 
 sudo touch /etc/aria2/aria2.session    #新建session文件
