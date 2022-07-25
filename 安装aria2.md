@@ -153,6 +153,8 @@ exit $RETVAL
 ````
 ````
 sudo chmod 777 /etc/init.d/aria2  #赋予权限
+chmod +x /etc/init.d/aria2 
+update-rc.d -f aria2 defaults  #添加开机启动
 ````
 
 
