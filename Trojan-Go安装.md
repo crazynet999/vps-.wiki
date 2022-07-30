@@ -29,11 +29,6 @@ vi  /usr/local/etc/trojan-go/config.json  #编辑启动文件
         "key": "/var/lib/caddy/.local/share/caddy/certificates/acme-v02.api.letsencrypt.org-directory/us2.usk2ray2.ml/us2.usk2ray2.ml.key",
         "sni": "us2.usk2ray2.ml"
     },
-    "websocket": {
-    "enabled": true,
-    "path": "/trojan",
-    "host": "us2.usk2ray2.ml"
-    }，
     "router":{
         "enabled": true,
         "block": [
