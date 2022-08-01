@@ -207,5 +207,28 @@ systemctl status xray | cat
 这里是由xray做前端，监听443端口，判断流量，然后分给xray和80端口
 
 
+### acme.sh 配置自动续签 SSL 证书
+
+安装
+````
+curl https://get.acme.sh | sh -s email=crazynet999@gmail.com
+acme.sh --upgrade --auto-upgrade  #开启自动更新
+````
+````
+
+````
+
+````
+###cloudflareAPI方式cf、TK、ML等免费域名不能申请SSL证书，需要通过：
+运行
+acme.sh --issue -d *.us0002.ml --dns --yes-I-know-dns-manual-mode-enough-go-ahead-please
+然后根据提示在cloudflare添加TXT记录
+再运行
+acme.sh --renew -d *.us0002.ml --dns --yes-I-know-dns-manual-mode-enough-go-ahead-please
+
+强制更新命令：
+acme.sh --force --renew -d *.us0002.cf --dns --yes-I-know-dns-manual-mode-enough-go-ahead-please
+
+````
 
 
