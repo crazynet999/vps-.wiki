@@ -22,10 +22,10 @@ cat /proc/sys/kernel/random/uuid # 粘贴到VPS运行即可生成 UUID
             "settings": {
                 "clients": [
                     {
-                        "id": "c4616432-97cd-4514-8979-f3a426fccdfd", // 填写你的 UUID
+                        "id": "92f28685-c271-4ca9-b538-dc826c90bc71", // 填写你的 UUID
                         "flow": "xtls-rprx-direct",
                         "level": 0,
-                        "email": "love@example.com"
+                        "email": "crazynet999@gmail.com"
                     }
                 ],
                 "decryption": "none",
@@ -56,12 +56,13 @@ cat /proc/sys/kernel/random/uuid # 粘贴到VPS运行即可生成 UUID
                 "security": "xtls",
                 "xtlsSettings": {
                     "alpn": [
+                    	"h2",
                         "http/1.1"
                     ],
                     "certificates": [
                         {
-                            "certificateFile": "/usr/local/etc/xray/cert/cert.crt", // 换成你的证书，绝对路径
-                            "keyFile": "/usr/local/etc/xray/cert/private.key" // 换成你的私钥，绝对路径
+                            "certificateFile": "/usr/local/etc/xray/cert.crt",               // 换成你的证书，绝对路径
+                            "keyFile": "/usr/local/etc/xray/private.key"     // 换成你的私钥，绝对路径
                         }
                     ]
                 }
@@ -74,9 +75,9 @@ cat /proc/sys/kernel/random/uuid # 粘贴到VPS运行即可生成 UUID
             "settings": {
                 "clients": [
                     {
-                        "password": "00000000", // 填写你的密码
+                        "password": "DRLDRLDRL", // 填写你的密码
                         "level": 0,
-                        "email": "love@example.com"
+                        "email": "crazynet999@gmail.com"
                     }
                 ],
                 "fallbacks": [
@@ -100,9 +101,9 @@ cat /proc/sys/kernel/random/uuid # 粘贴到VPS运行即可生成 UUID
             "settings": {
                 "clients": [
                     {
-                        "id": "c4616432-97cd-4514-8979-f3a426fccdfd", // 填写你的 UUID
+                        "id": "92f28685-c271-4ca9-b538-dc826c90bc71", // 填写你的 UUID
                         "level": 0,
-                        "email": "love@example.com"
+                        "email": "crazynet999@gmail.com"
                     }
                 ],
                 "decryption": "none"
@@ -123,9 +124,9 @@ cat /proc/sys/kernel/random/uuid # 粘贴到VPS运行即可生成 UUID
             "settings": {
                 "clients": [
                     {
-                        "id": "c4616432-97cd-4514-8979-f3a426fccdfd", // 填写你的 UUID
+                        "id": "92f28685-c271-4ca9-b538-dc826c90bc71", // 填写你的 UUID
                         "level": 0,
-                        "email": "love@example.com"
+                        "email": "crazynet999@gmail.com"
                     }
                 ]
             },
@@ -152,9 +153,9 @@ cat /proc/sys/kernel/random/uuid # 粘贴到VPS运行即可生成 UUID
             "settings": {
                 "clients": [
                     {
-                        "id": "c4616432-97cd-4514-8979-f3a426fccdfd", // 填写你的 UUID
+                        "id": "92f28685-c271-4ca9-b538-dc826c90bc71", // 填写你的 UUID
                         "level": 0,
-                        "email": "love@example.com"
+                        "email": "crazynet999@gmail.com"
                     }
                 ]
             },
@@ -176,3 +177,21 @@ cat /proc/sys/kernel/random/uuid # 粘贴到VPS运行即可生成 UUID
 }
 
 ````
+````
+# 测试 Xray 配置文件是否可用
+xray -test -config /usr/local/etc/xray/config.json
+# 开机启用 Xray
+systemctl enable xray
+# 开启 Xray
+systemctl start xray
+# 停止 Xary
+systemctl stop xray
+# 重启 Xray
+systemctl restart xray
+# 查看 Xray 服务状态
+systemctl status xray | cat
+````
+
+[回落 (fallbacks) 功能简析（官方）](https://xtls.github.io/Xray-docs-next/document/level-1/fallbacks-lv1.html#_1-%E5%9B%9E%E9%A1%BE%E3%80%8A%E5%B0%8F%E5%B0%8F%E7%99%BD%E7%99%BD%E8%AF%9D%E6%96%87%E3%80%8B%E4%B8%AD%E7%9A%84%E5%9B%9E%E8%90%BD)
+
+
