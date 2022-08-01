@@ -284,7 +284,7 @@ chmod -R 755 /usr/local/etc/xray
 ````
 
 
-
+### 免费域名可用freessl.cn部署证书，
 ````
 ###cloudflareAPI方式cf、TK、ML等免费域名不能申请SSL证书，需要通过：
 运行
