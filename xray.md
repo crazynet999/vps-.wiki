@@ -323,6 +323,21 @@ sudo systemctl nginx xray
 echo "nginx Restarted"
 
 ````
+````
+# 给这个文件增加【可执行】权限
+chmod +x ~/xray/xray-cert-renew.sh
+
+# 运行 crontab -e，添加一个自动任务【每月自动运行一次xray-cert-renew.sh】
+crontab -e
+
+# 添加
+# 1:00am, 1st day each month, run `xray-cert-renew.sh`
+0 1 1 * *   bash /usr/local/etc/xray/xray-cert-renew.sh
+
+
+````
+
+
 [使用 acme.sh 配置自动续签 SSL 证书](https://u.sb/acme-sh-ssl/)
 
 
