@@ -293,7 +293,7 @@ acme.sh --issue -d *.us0002.ml --dns --yes-I-know-dns-manual-mode-enough-go-ahea
 acme.sh --renew -d *.us0002.ml --dns --yes-I-know-dns-manual-mode-enough-go-ahead-please
 
 强制更新命令：
-acme.sh --force --renew -d *.us0002.cf --dns --yes-I-know-dns-manual-mode-enough-go-ahead-please
+acme.sh --force --renew -d *.us0002.ml --dns --yes-I-know-dns-manual-mode-enough-go-ahead-please
 
 ````
 
