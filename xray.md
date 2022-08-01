@@ -283,7 +283,6 @@ chmod -R 755 /usr/local/etc/xray
 
 ````
 
-
 ### 免费域名可用freessl.cn部署证书，
 ````
 ###cloudflareAPI方式cf、TK、ML等免费域名不能申请SSL证书，需要通过：
@@ -297,7 +296,33 @@ acme.sh --renew -d *.us0002.ml --dns --yes-I-know-dns-manual-mode-enough-go-ahea
 acme.sh --force --renew -d *.us0002.ml --dns --yes-I-know-dns-manual-mode-enough-go-ahead-please
 
 ````
+### 自动拷贝
+````
+acme.sh 会每 60 天检查一次证书并自动更新临期证书。但据我所知是它并不会自动将新证书安装给 xray-core，所以我们需要新增一个系统的自动周期任务来完成这一步。
 
+# 建立一个脚本文件（xray-cert-renew.sh）
+vi /usr/local/etc/xray/xray-cert-renew.sh
+
+# 把以下文件拷贝进去
+
+#!/bin/bash
+
+/root/.acme.sh/acme.sh --installcert -d *.us0002.ml --key-file /usr/local/etc/xray/private.key --fullchain-file /usr/local/etc/xray/cert.crt
+
+echo "Xray Certificates Renewed"
+--reloadcmd "systemctl restart nginx" --reloadcmd "systemctl restart xray"
+echo "Xray Certificates Renewed"
+
+chmod -R 755 /usr/local/etc/xray
+echo "Read Permission Granted for Private Key"
+
+sudo systemctl restart xray
+echo "Xray Restarted"
+
+sudo systemctl nginx xray
+echo "nginx Restarted"
+
+````
 [使用 acme.sh 配置自动续签 SSL 证书](https://u.sb/acme-sh-ssl/)
 
 
