@@ -212,12 +212,28 @@ systemctl status xray | cat
 
 安装
 ````
+apt-get install socat  #安装依赖
 curl https://get.acme.sh | sh -s email=crazynet999@gmail.com
 acme.sh --upgrade --auto-upgrade  #开启自动更新
 ````
 ````
+export CF_Key="sdfsdfsdfljlbjkljlkjsdfoiwje"
+export CF_Email="xxxx@sss.com"
+好的，让我们现在颁发证书：
+
+acme.sh --issue --dns dns_cf -d 386386.xyz -d *.386386.xyz #通过DNS方式颁发证书
+DP_Id和DP_Key将被保存~/.acme.sh/account.conf，需要时会被重用。
 
 ````
+````
+拷贝证书到目录
+acme.sh/acme.sh --installcert -d *.us0002.ml --key-file /usr/local/etc/xray/private.key --fullchain-file /usr/local/etc/xray/cert.crt
+
+chmod -R 755 /usr/local/etc/xray
+
+````
+
+
 
 ````
 ###cloudflareAPI方式cf、TK、ML等免费域名不能申请SSL证书，需要通过：
@@ -231,5 +247,7 @@ acme.sh --renew -d *.us0002.ml --dns --yes-I-know-dns-manual-mode-enough-go-ahea
 acme.sh --force --renew -d *.us0002.cf --dns --yes-I-know-dns-manual-mode-enough-go-ahead-please
 
 ````
+
+[使用 acme.sh 配置自动续签 SSL 证书](https://u.sb/acme-sh-ssl/)
 
 
