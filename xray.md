@@ -1,3 +1,4 @@
+### 安装xray
 官方网站：https://github.com/XTLS/Xray-install
 
 实现以下目标
