@@ -300,3 +300,13 @@ acme.sh --force --renew -d *.us0002.cf --dns --yes-I-know-dns-manual-mode-enough
 [使用 acme.sh 配置自动续签 SSL 证书](https://u.sb/acme-sh-ssl/)
 
 
+### 下载伪装网站及部署
+
+````
+rm -rf /usr/share/nginx/html/*
+cd /usr/share/nginx/html/
+wget https://github.com/V2RaySSR/Trojan/raw/master/web.zip
+unzip web.zip
+systemctl restart nginx
+````
+
