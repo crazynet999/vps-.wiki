@@ -1,4 +1,14 @@
-https://github.com/XTLS/Xray-install
+官方网站：https://github.com/XTLS/Xray-install
+
+实现以下目标
+````
+VLESS over TCP with XTLS（数倍性能，首选方式）
+VLESS over TCP with TLS
+VLESS over WS with TLS
+VMess over TCP with TLS
+VMess over WS with TLS
+Trojan over TCP with TLS
+````
 
 ````
 bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install -u root          #官方安装
@@ -193,5 +203,9 @@ systemctl status xray | cat
 ````
 
 [回落 (fallbacks) 功能简析（官方）](https://xtls.github.io/Xray-docs-next/document/level-1/fallbacks-lv1.html#_1-%E5%9B%9E%E9%A1%BE%E3%80%8A%E5%B0%8F%E5%B0%8F%E7%99%BD%E7%99%BD%E8%AF%9D%E6%96%87%E3%80%8B%E4%B8%AD%E7%9A%84%E5%9B%9E%E8%90%BD)
+
+这里是由xray做前端，监听443端口，判断流量，然后分给xray和80端口
+
+
 
 
