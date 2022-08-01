@@ -207,6 +207,55 @@ systemctl status xray | cat
 
 这里是由xray做前端，监听443端口，判断流量，然后分给xray和80端口
 
+### 安装nunix
+````
+apt install curl tar nginx -y
+配置目录文件:/etc/nginx/nginx.conf
+````
+````
+user  root;
+worker_processes  1;
+#error_log  /etc/nginx/error.log warn;
+#pid    /var/run/nginx.pid;
+events {
+    worker_connections  1024;
+}
+http {
+    include       /etc/nginx/mime.types;
+    default_type  application/octet-stream;
+    log_format  main  '\$remote_addr - \$remote_user [\$time_local] "\$request" '
+                      '\$status \$body_bytes_sent "\$http_referer" '
+                      '"\$http_user_agent" "\$http_x_forwarded_for"';
+    #access_log  /etc/nginx/access.log  main;
+    sendfile        on;
+    #tcp_nopush     on;
+    keepalive_timeout  120;
+    client_max_body_size 20m;
+    #gzip  on;
+server {
+    listen 127.0.0.1:80;
+    server_name  us2.us0002.ml;
+    root /usr/share/nginx/html;
+    index index.php index.html index.htm;
+}
+
+server {
+    listen       0.0.0.0:80;
+    server_name  us2.us0002.ml;
+    return 301 https://us2.us0002.ml$request_uri;
+}
+}
+````
+````
+systemctl enable nginx #开机启动
+systemctl restart nginx #重启
+systemctl status nginx  #查看状态
+systemctl start nginx
+
+````
+
+
+
 
 ### acme.sh 配置自动续签 SSL 证书
 
