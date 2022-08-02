@@ -364,12 +364,14 @@ acme.sh --issue --dns dns_dp -d your.name
 2.3 安装证书
 签发的证书在~/.acme.sh/your.name下，还需要安装至自定义的目录（别直接加载~/.acme.sh/your.name && 别手动复制，不然后续无法自动更新或报错了就别哭
 
-# /etc/ssl/acme/ 是我自己创建的目录，大家按需设置即可
-acme.sh --install-cert -d your.name \
---cert-file     /etc/ssl/acme/your.name/cert.pem  \
---key-file      /etc/ssl/acme/your.name/key.pem  \
---fullchain-file /etc/ssl/acme/your.name/fullchain.pem \
---reloadcmd     "docker restart xray" # or --reloadcmd service restart xray"
+# nginx 例子这里采用官方提供的版本
+acme.sh --install-cert -d example.com \
+--key-file       /path/to/keyfile/in/nginx/key.pem  \
+--fullchain-file /path/to/fullchain/nginx/cert.pem \
+--reloadcmd     "service nginx force-reload" \
+--reloadcmd     "service restart xray"
+
+
 2.4 Xray config
 config.json里面记得用绝对路径~
 
