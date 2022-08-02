@@ -103,7 +103,7 @@ https://github.com/Neilpang/acme.sh/wiki/%E8%AF%B4%E6%98%8E
 
 用以下方式拷贝证书到相应目录，其中/etc/ssl/caddy目录要给予777权限
 ````
-acme.sh  --installcert  -d  263263.xyz   \
+acme.sh  --install-cert  -d  263263.xyz   \
         --key-file   /etc/ssl/caddy/263263.xyz/263263.xyz.key \
         --fullchain-file /etc/ssl/caddy/263263.xyz/fullchain.cer \
         --reloadcmd  "service caddy force-reload"
