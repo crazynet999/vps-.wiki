@@ -67,7 +67,6 @@ cat /proc/sys/kernel/random/uuid # 粘贴到VPS运行即可生成 UUID
                 "security": "xtls",
                 "xtlsSettings": {
                     "alpn": [
-                    	"h2",
                         "http/1.1"
                     ],
                     "certificates": [
