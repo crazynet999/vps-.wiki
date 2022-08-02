@@ -275,6 +275,14 @@ DP_Id和DP_Key将被保存~/.acme.sh/account.conf，需要时会被重用。
 ````
 ````
 拷贝证书到目录
+# nginx 例子这里采用官方提供的版本
+acme.sh --install-cert -d example.com \
+--key-file       /path/to/keyfile/in/nginx/key.pem  \
+--fullchain-file /path/to/fullchain/nginx/cert.pem \
+--reloadcmd     "service nginx force-reload" \
+--reloadcmd     "service restart xray"
+
+
 acme.sh --install-cert -d *.us0002.ml --key-file /usr/local/etc/xray/private.key --fullchain-file /usr/local/etc/xray/cert.crt --reloadcmd "systemctl restart nginx" --reloadcmd "systemctl restart xray"
 acme.sh --install-cert -d *.us0002.ml --key-file /usr/local/etc/xray/private.key --fullchain-file /usr/local/etc/xray/cert.crt
 
