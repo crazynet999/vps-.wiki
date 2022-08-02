@@ -340,6 +340,56 @@ crontab -e
 
 [使用 acme.sh 配置自动续签 SSL 证书](https://u.sb/acme-sh-ssl/)
 
+### 一些不错的指导 [网址](https://github.com/XTLS/Xray-core/issues/164)
+
+[acme.sh 官方中文指南](https://github.com/acmesh-official/acme.sh/wiki/%E8%AF%B4%E6%98%8E)
+````
+为啥不需要占用80/443端口？
+因为端口验证的方式属于HTTP-01 challenge，通过生成一个指定的特殊路径下的文件，让Let�s Encrypt 的服务器能够访问到来证明这个域名是属于你的，而DNS Challenge是通过向域名添加指定的txt解析来做验证，验证域名的所有权（所以这种方式还能够获得通配符域名）。同时验证通过后'acme.sh'会自动删除掉添加的解析，对DNS信息没有污染~
+
+How to？
+[acme.sh 官方中文指南](https://github.com/acmesh-official/acme.sh/wiki/%E8%AF%B4%E6%98%8E)
+2.1 安装 acme.sh
+
+curl  https://get.acme.sh | sh
+alias acme.sh=~/.acme.sh/acme.sh # Ubuntu 20.04 下大概率需要手动创建别名
+2.2 配置 acme.sh DNS参数并申请签发域名证书
+以DNSPOD为例，其他DNS详见[acme.sh 适配的DNS解析服务商](https://github.com/acmesh-official/acme.sh/wiki/dnsapi)
+
+# 域名参数
+export DP_Id="1234"
+export DP_Key="sADDsdasdgdsf"
+
+#签发证书
+acme.sh --issue --dns dns_dp -d your.name
+2.3 安装证书
+签发的证书在~/.acme.sh/your.name下，还需要安装至自定义的目录（别直接加载~/.acme.sh/your.name && 别手动复制，不然后续无法自动更新或报错了就别哭
+
+# /etc/ssl/acme/ 是我自己创建的目录，大家按需设置即可
+acme.sh --install-cert -d your.name \
+--cert-file     /etc/ssl/acme/your.name/cert.pem  \
+--key-file      /etc/ssl/acme/your.name/key.pem  \
+--fullchain-file /etc/ssl/acme/your.name/fullchain.pem \
+--reloadcmd     "docker restart xray" # or --reloadcmd service restart xray"
+2.4 Xray config
+config.json里面记得用绝对路径~
+
+"streamSettings": {
+     ...
+     "xtlsSettings": {
+       ...
+       "certificates": [
+         {
+           "certificateFile": "/etc/ssl/acme/your.name/fullchain.pem",
+           "keyFile": "/etc/ssl/acme/your.name/key.pem"
+         }
+       ]
+     }
+   }
+2.5 Finish & enjoy
+````
+
+
 
 ### 下载伪装网站及部署
 
