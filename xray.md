@@ -276,8 +276,8 @@ DP_Id和DP_Key将被保存~/.acme.sh/account.conf，需要时会被重用。
 ````
 ````
 拷贝证书到目录
-acme.sh --installcert -d *.us0002.ml --key-file /usr/local/etc/xray/private.key --fullchain-file /usr/local/etc/xray/cert.crt --reloadcmd "systemctl restart nginx" --reloadcmd "systemctl restart xray"
-acme.sh --installcert -d *.us0002.ml --key-file /usr/local/etc/xray/private.key --fullchain-file /usr/local/etc/xray/cert.crt
+acme.sh --install-cert -d *.us0002.ml --key-file /usr/local/etc/xray/private.key --fullchain-file /usr/local/etc/xray/cert.crt --reloadcmd "systemctl restart nginx" --reloadcmd "systemctl restart xray"
+acme.sh --install-cert -d *.us0002.ml --key-file /usr/local/etc/xray/private.key --fullchain-file /usr/local/etc/xray/cert.crt
 
 chmod -R 755 /usr/local/etc/xray
 
@@ -307,7 +307,7 @@ vi /usr/local/etc/xray/xray-cert-renew.sh
 
 #!/bin/bash
 
-/root/.acme.sh/acme.sh --installcert -d *.us0002.ml --key-file /usr/local/etc/xray/private.key --fullchain-file /usr/local/etc/xray/cert.crt
+/root/.acme.sh/acme.sh --install-cert -d *.us0002.ml --key-file /usr/local/etc/xray/private.key --fullchain-file /usr/local/etc/xray/cert.crt
 
 echo "Xray Certificates Renewed"
 --reloadcmd "systemctl restart nginx" --reloadcmd "systemctl restart xray"
