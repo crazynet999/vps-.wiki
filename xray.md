@@ -207,8 +207,13 @@ systemctl status xray | cat
 这里是由xray做前端，监听443端口，判断流量，然后分给xray和80端口
 
 ### 安装nunix
+
+官方说默认监听80端口，不需要在进行配置都可以使用了
+
+
 ````
 apt install curl tar nginx -y
+
 配置目录文件:/etc/nginx/nginx.conf
 ````
 ````
