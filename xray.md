@@ -283,7 +283,7 @@ DP_Id和DP_Key将被保存~/.acme.sh/account.conf，需要时会被重用。
 # nginx 例子这里采用官方提供的版本
 acme.sh --install-cert -d example.com \
 --key-file       /path/to/keyfile/in/nginx/key.pem  \
---fullchain-file /path/to/fullchain/nginx/cert.pem \
+--fullchain-file /path/to/fullchain/nginx/fullchain.pem \
 --reloadcmd     "service nginx force-reload" \
 --reloadcmd     "service restart xray"
 
@@ -295,7 +295,11 @@ chmod -R 755 /usr/local/etc/xray
 
 ````
 
-### 免费域名可用freessl.cn部署证书，
+### 免费域名可用freessl.cn部署证书
+
+操作方法：登陆网站》生成自动部署代码》然后到vps申请证书》拷贝证书
+
+
 ````
 ###cloudflareAPI方式cf、TK、ML等免费域名不能申请SSL证书，需要通过：
 运行
