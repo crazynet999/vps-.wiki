@@ -1,5 +1,7 @@
 ### 安装xray
 官方网站：https://github.com/XTLS/Xray-install
+
+
 通过 SNI 回落功能实现伪装与按域名分流 链接[https://xtls.github.io/document/level-1/fallbacks-with-sni.html#%E5%BA%94%E7%94%A8%E6%83%85%E6%99%AF](https://xtls.github.io/document/level-1/fallbacks-with-sni.html#%E5%BA%94%E7%94%A8%E6%83%85%E6%99%AF)
 
 
