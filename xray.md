@@ -289,7 +289,8 @@ acme.sh --install-cert -d example.com \
 --key-file       /path/to/keyfile/in/nginx/key.pem  \
 --fullchain-file /path/to/fullchain/nginx/fullchain.pem \
 --reloadcmd     "service nginx force-reload" \
---reloadcmd     "systemctl restart xray"
+--reloadcmd     "systemctl restart xray" \
+--reloadcmd     "systemctl restart aria2"
 
 
 acme.sh --install-cert -d example.com --fullchain-file /etc/ssl/xray/cert.pem --key-file /etc/ssl/xray/privkey.key --reloadcmd "chown nobody:nogroup -R /etc/ssl/xray && systemctl restart xray" # 安装证书到指定目录并设定自动续签生效指令
