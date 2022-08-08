@@ -292,6 +292,8 @@ acme.sh --install-cert -d example.com \
 --reloadcmd     "systemctl restart xray"
 
 
+acme.sh --install-cert -d example.com --fullchain-file /etc/ssl/xray/cert.pem --key-file /etc/ssl/xray/privkey.key --reloadcmd "chown nobody:nogroup -R /etc/ssl/xray && systemctl restart xray" # 安装证书到指定目录并设定自动续签生效指令
+
 acme.sh --install-cert -d *.us0002.ml --key-file /usr/local/etc/xray/private.key --fullchain-file /usr/local/etc/xray/cert.crt --reloadcmd "systemctl restart nginx" --reloadcmd "systemctl restart xray"
 
 chmod -R 755 /usr/local/etc/xray
