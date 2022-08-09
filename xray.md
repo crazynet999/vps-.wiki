@@ -212,7 +212,7 @@ systemctl status xray | cat
 
 ### 安装nunix
 
-官方说默认监听80端口，不需要在进行配置都可以使用了
+官方说默认监听80端口，不需要在进行配置都可以使用了 修改了/etc/nginx/sites-enabled（详见500G的配置）
 
 
 ````
