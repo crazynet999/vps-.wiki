@@ -297,7 +297,7 @@ acme.sh --install-cert -d example.com --fullchain-file /etc/ssl/xray/cert.pem --
 
 acme.sh --install-cert -d *.us0002.ml --key-file /usr/local/etc/xray/private.key --fullchain-file /usr/local/etc/xray/cert.crt --reloadcmd "systemctl restart nginx" --reloadcmd "systemctl restart xray"
 
-chmod -R 755 /usr/local/etc/xray
+chmod -R 777 /etc/ssl
 
 ````
 
