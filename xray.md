@@ -75,8 +75,8 @@ cat /proc/sys/kernel/random/uuid # 粘贴到VPS运行即可生成 UUID
                     ],
                     "certificates": [
                         {
-                            "certificateFile": "/usr/local/etc/xray/cert.crt",               // 换成你的证书，绝对路径
-                            "keyFile": "/usr/local/etc/xray/private.key"     // 换成你的私钥，绝对路径
+                            "certificateFile": "/etc/ssl/fullchain.pem",               // 换成你的证书，绝对路径
+                            "keyFile": "/etc/ssl/key.pem"     // 换成你的私钥，绝对路径
                         }
                     ]
                 }
@@ -286,8 +286,8 @@ DP_Id和DP_Key将被保存~/.acme.sh/account.conf，需要时会被重用。
 拷贝证书到目录
 # nginx 例子这里采用官方提供的版本
 acme.sh --install-cert -d example.com \
---key-file       /path/to/keyfile/in/nginx/key.pem  \
---fullchain-file /path/to/fullchain/nginx/fullchain.pem \
+--key-file       /etc/ssl/key.pem  \
+--fullchain-file /etc/ssl/fullchain.pem \
 --reloadcmd     "service nginx force-reload" \
 --reloadcmd     "systemctl restart xray" \
 --reloadcmd     "systemctl restart aria2"
