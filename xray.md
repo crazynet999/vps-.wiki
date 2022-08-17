@@ -271,6 +271,7 @@ systemctl start nginx
 ````
 apt-get install socat  #安装依赖
 curl https://get.acme.sh | sh -s email=crazynet999@gmail.com
+acme.sh --register-account -m crazynet999@gmail.com
 acme.sh --upgrade --auto-upgrade  #开启自动更新
 ````
 ````
