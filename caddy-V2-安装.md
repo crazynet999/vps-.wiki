@@ -109,14 +109,14 @@ us.us0001.tk {
 
 
 ````
-500g.386386.xyz:443 {
+500g.XXXXXX.xyz:443 {
     tls /etc/caddy/cert.pem /etc/caddy/key.pem
   reverse_proxy /ray 127.0.0.1:10000 {
         header_up -Origin
     }
 }
 
-download.386386.xyz {
+download.XXXXXXX.xyz {
      root * /var/www/AriaNg/AriaNg
     file_server {
         index index.html
