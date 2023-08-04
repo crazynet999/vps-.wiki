@@ -73,7 +73,7 @@ bash <(curl -L -s https://install.direct/go.sh)
         "settings": {
             "clients": [
                 {
-                    "id": "2149c213-b671-a770-1717-d6a4b5b6b825",
+                    "id": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX5",
                     "level": 1,
                     "alterId": 28
                 }
@@ -207,7 +207,7 @@ rm -rf /etc/init.d/v2ray
     "settings": {
       "clients": [
         {
-          "id": "2149c213-b671-a770-1717-d6a4b5b6b825",
+          "id": "2XXXXXXXXXXXXXXXXXXXXXXXXXX825",
           "level": 1,
           "alterId": 64
         }
@@ -240,7 +240,7 @@ rm -rf /etc/init.d/v2ray
       "settings": {
         "method": "chacha20-ietf-poly1305",
         "ota": true,
-        "password": "DRLDRLDRL"
+        "password": "XXXXXXXXX"
       }
     }
   ],
