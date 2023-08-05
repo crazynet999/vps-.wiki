@@ -37,7 +37,7 @@ cat /proc/sys/kernel/random/uuid # 粘贴到VPS运行即可生成 UUID
             "settings": {
                 "clients": [
                     {
-                        "id": "92f28685-c271-4ca9-b538-dc826c90bc71", // 填写你的 UUID
+                        "id": "9XXXXXX", // 填写你的 UUID
                         "flow": "xtls-rprx-direct",
                         "level": 0,
                         "email": "crazynet999@gmail.com"
@@ -89,7 +89,7 @@ cat /proc/sys/kernel/random/uuid # 粘贴到VPS运行即可生成 UUID
             "settings": {
                 "clients": [
                     {
-                        "password": "DRLDRLDRL", // 填写你的密码
+                        "password": "XXXXXX", // 填写你的密码
                         "level": 0,
                         "email": "crazynet999@gmail.com"
                     }
@@ -115,7 +115,7 @@ cat /proc/sys/kernel/random/uuid # 粘贴到VPS运行即可生成 UUID
             "settings": {
                 "clients": [
                     {
-                        "id": "92f28685-c271-4ca9-b538-dc826c90bc71", // 填写你的 UUID
+                        "id": "XXXXXX-XXXX-XXXX-XXXXX-XXXXXXXXXXX", // 填写你的 UUID
                         "level": 0,
                         "email": "crazynet999@gmail.com"
                     }
@@ -138,7 +138,7 @@ cat /proc/sys/kernel/random/uuid # 粘贴到VPS运行即可生成 UUID
             "settings": {
                 "clients": [
                     {
-                        "id": "92f28685-c271-4ca9-b538-dc826c90bc71", // 填写你的 UUID
+                        "id": "XXXXXX-XXXX-XXXX-XXXXX-XXXXXXXXXXX", // 填写你的 UUID
                         "level": 0,
                         "email": "crazynet999@gmail.com"
                     }
@@ -167,7 +167,7 @@ cat /proc/sys/kernel/random/uuid # 粘贴到VPS运行即可生成 UUID
             "settings": {
                 "clients": [
                     {
-                        "id": "92f28685-c271-4ca9-b538-dc826c90bc71", // 填写你的 UUID
+                        "id": "XXXXXX-XXXX-XXXX-XXXXX-XXXXXXXXXXX", // 填写你的 UUID
                         "level": 0,
                         "email": "crazynet999@gmail.com"
                     }
@@ -279,7 +279,7 @@ export CF_Key="sdfsdfsdfljlbjkljlkjsdfoiwje"
 export CF_Email="xxxx@sss.com"
 好的，让我们现在颁发证书：
 
-acme.sh --issue --dns dns_cf -d 386386.xyz -d *.386386.xyz #通过DNS方式颁发证书
+acme.sh --issue --dns dns_cf -d 3XXXXX.xyz -d *.3XXXXX.xyz #通过DNS方式颁发证书
 DP_Id和DP_Key将被保存~/.acme.sh/account.conf，需要时会被重用。
 
 ````
