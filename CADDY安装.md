@@ -88,7 +88,7 @@ export CF_Key="sdfsdfsdfljlbjkljlkjsdfoiwje"
 export CF_Email="xxxx@sss.com"
 好的，让我们现在颁发证书：
 
-acme.sh --issue --dns dns_cf -d 386386.xyz -d *.386386.xyz
+acme.sh --issue --dns dns_cf -d 3XXXXX.xyz -d *.3XXXXX.xyz
 DP_Id和DP_Key将被保存~/.acme.sh/account.conf，需要时会被重用。
 
 ````
