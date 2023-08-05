@@ -176,7 +176,7 @@ wget --no-check-certificate https://raw.githubusercontent.com/xxoocn/doubi/maste
 ````
 Aria2 简单配置信息：
 
- 地址   : 35.241.85.250
+ 地址   : 35.XXX.XX.XXX
  端口   : 6800
  密码   : timelate.com
  目录   : /home/download
