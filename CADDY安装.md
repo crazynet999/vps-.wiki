@@ -103,13 +103,13 @@ https://github.com/Neilpang/acme.sh/wiki/%E8%AF%B4%E6%98%8E
 
 用以下方式拷贝证书到相应目录，其中/etc/ssl/caddy目录要给予777权限
 ````
-acme.sh  --install-cert  -d  263263.xyz   \
-        --key-file   /etc/ssl/caddy/263263.xyz/263263.xyz.key \
-        --fullchain-file /etc/ssl/caddy/263263.xyz/fullchain.cer \
+acme.sh  --install-cert  -d  2XXXXX.xyz   \
+        --key-file   /etc/ssl/caddy/2XXXXX.xyz/2XXXXX.xyz.key \
+        --fullchain-file /etc/ssl/caddy/2XXXXX.xyz/fullchain.cer \
         --reloadcmd  "service caddy force-reload"
 ````
 ````
-acme.sh --install-cert -d 386386.xyz \
+acme.sh --install-cert -d 3XXXXX.xyz \
 --key-file       /etc/caddy/key.pem  \
 --fullchain-file /etc/caddy/cert.pem \
 --reloadcmd     "service caddy force-reload" \
@@ -127,7 +127,7 @@ acme.sh --upgrade
 acme.sh --showcsr 
 
 #3.指定证书更新：
-acme.sh --renew  -d 263263.xyz -d *.263263.xyz 
+acme.sh --renew  -d 2XXXXX.xyz -d *.2XXXXX.xyz 
 #或者自动更新所有需更新的证书（参考：https://www.firegod.cn/2018/07/acme_sh-request-cert/）
 acme.sh --renew-all
 ````
