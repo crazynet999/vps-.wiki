@@ -71,6 +71,8 @@ mkdir -p /data/GoogleDrive
 
 ```
 rclone mount gdrive:rclonegdrive /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
+
+rclone mount gdrive: /data/GoogleDrive --copy-links --no-gzip-encoding --no-check-certificate --allow-other --allow-non-empty --umask 000 --daemon #多了copy-links拷贝链接
 ```
 其中：gdrive是rclone config配置的名称；rclonegdrive是网络硬盘上的文件夹名称；/data/GoogleDrive本地文件夹
 
