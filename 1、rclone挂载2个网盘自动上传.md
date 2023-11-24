@@ -102,7 +102,7 @@ NAME_BIN="rclone"
 # Description:       Enable rclone by daemon.
 ### END INIT INFO
 
-NAME="gdalbany" # rclone name 名，这里需与自己设置的 remote_name 相一致，本示例填写 gdrive
+NAME="gdberkeley" # rclone name 名，这里需与自己设置的 remote_name 相一致，本示例填写 gdrive
 REMOTE='rclonegdrive' #远程文件夹路径，本示例填写 test
 LOCAL='/data/GoogleDrive' #挂载地址，本示例填写 /data/GoogleDrive
 
