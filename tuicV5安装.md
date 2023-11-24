@@ -33,3 +33,25 @@ wget https://github.com/EAimTY/tuic/releases/download/tuic-server-1.0.0/tuic-ser
 }
 ````
 
+添加service文件/lib/systemd/system/tuic.service
+
+````
+[Unit]
+After=network.target nss-lookup.target
+
+[Service]
+User=root
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_NET_RAW
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_NET_RAW
+ExecStart=/usr/local/bin/tuic -c /etc/tuic/config.json
+Restart=on-failure
+RestartSec=10
+LimitNOFILE=infinity
+
+[Install]
+WantedBy=multi-user.target
+````
+````
+systemctl start tuic  // 关闭： systemctl stop tuic
+systemctl enable tuic // 关闭： systemctl disable tuic
+````
