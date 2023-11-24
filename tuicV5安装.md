@@ -3,18 +3,19 @@
 添加配置文件/etc/tuic/config.json ：
 
 X86
-``
+
+````
 wget wget https://github.com/EAimTY/tuic/releases/download/tuic-server-1.0.0/tuic-server-1.0.0-x86_64-unknown-linux-gnu -O /opt/tuic/tuic-server
-``
+````
 
 ARM
-``
+````
 wget https://github.com/EAimTY/tuic/releases/download/tuic-server-1.0.0/tuic-server-1.0.0-aarch64-unknown-linux-gnu -O /opt/tuic/tuic-server
-``
+````
 
 /etc/tuic/config.json
 
-``
+````
 {"server": "[::]:52408",
     "users": {"92f288*888888": "Ddddddd"},
     "certificate": "/etc/ssl/fullchain.pem",
@@ -30,5 +31,5 @@ wget https://github.com/EAimTY/tuic/releases/download/tuic-server-1.0.0/tuic-ser
     "gc_lifetime": "15s",
     "log_level": "warn"
 }
-``
+````
 
