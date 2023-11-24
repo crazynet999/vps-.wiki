@@ -74,8 +74,8 @@ mkdir -p /data/GoogleDrive  #新建本地文件夹，路径自己定
 
 * 挂载命令
 ````
-rclone mount gdaaedu:rclonemovie /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
-rclone mount gdalbany:rclonegdrive /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
+rclone mount gdberkeley:rclonegdrive /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
+rclone mount gducr:rclonegdrive /data/GoogleDrive --allow-other --allow-non-empty --vfs-cache-mode writes &
 ````
 ````
 df -h #挂载完成后看看效果，如果错误提示：Fatal error: failed to mount FUSE fs: fusermount: exec: "fusermount": executable file not found in $PATH，则需要安装：fuse：apt-get install fuse
