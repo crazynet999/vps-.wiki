@@ -11,10 +11,13 @@
 
 一键安装：
 https://github.com/P3TERX/aria2.sh
+
 ````
 apt install wget curl ca-certificates
 wget -N git.io/aria2.sh && chmod +x aria2.sh
 ./aria2.sh
+
+````
 启动：/etc/init.d/aria2 start | service aria2 start
 
 停止：/etc/init.d/aria2 stop | service aria2 stop
@@ -28,8 +31,6 @@ wget -N git.io/aria2.sh && chmod +x aria2.sh
 默认下载目录：/root/downloads
 
 RPC 密钥：随机生成，可使用选项7. 修改 配置文件自定义
-
-
 
 
 * 安装Aria2
