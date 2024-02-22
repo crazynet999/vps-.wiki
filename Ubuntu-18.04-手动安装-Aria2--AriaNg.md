@@ -29,7 +29,6 @@ wget -N git.io/aria2.sh && chmod +x aria2.sh
 
 RPC 密钥：随机生成，可使用选项7. 修改 配置文件自定义
 
-```
 
 
 
