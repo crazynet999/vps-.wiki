@@ -279,6 +279,8 @@ export CF_Key="sdfsdfsdfljlbjkljlkjsdfoiwje"
 export CF_Email="xxxx@sss.com"
 好的，让我们现在颁发证书：
 
+acme.sh  --set-default-ca  --server letsencrypt  #将Let’s Encrypt CA设为默认SSL证书签发商 [官网](https://github.com/acmesh-official/acme.sh/wiki/Server)
+
 acme.sh --issue --dns dns_cf -d 3XXXXX.xyz -d *.3XXXXX.xyz #通过DNS方式颁发证书
 DP_Id和DP_Key将被保存~/.acme.sh/account.conf，需要时会被重用。
 
