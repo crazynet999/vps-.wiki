@@ -267,3 +267,5 @@ for F in /etc/init.d/* ; do $F enabled && echo $F on || echo $F **disabled**; do
 执行完命令就看看到自己脚步自启动是on还是off.
 
 ````
+
+自动检测https://www.cnblogs.com/jesn/p/17167544.html
